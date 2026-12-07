@@ -1,0 +1,26 @@
+{
+  "name": "Naruto Novel Reader Pro v2.2.0 — Made by Arshaka",
+  "short_name": "Naruto Reader",
+  "description": "Pembaca novel Naruto offline v2.2.0: 9 Mood Shinobi, Auto-Profil OST AI, Brankas OST, Tema Khusus Organisasi & Tema Konoha/Uchiha.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07130f",
+  "theme_color": "#07130f",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
