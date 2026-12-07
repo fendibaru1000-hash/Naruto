@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Naruto Novel Reader Pro v2.2.0 — Made by Arshaka | 9 Mood Shinobi &amp; Auto-Profil OST AI</title>
+  <title>Naruto Novel Reader Pro v2.2.1 — Made by Arshaka | Edit Arahan AI &amp; 9 Mood Shinobi</title>
   <style>
     :root {
       --bg: #0a0e17;
@@ -3902,20 +3902,48 @@
       border-color: rgba(248, 113, 113, 0.50);
     }
     
-    .ost-ai-vibe {
-      font-size: 0.72rem;
-      color: #a7f3d0;
+    .ost-ai-vibe-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       background: rgba(16, 185, 129, 0.09);
-      border: 1px dashed rgba(16, 185, 129, 0.32);
+      border: 1px dashed rgba(16, 185, 129, 0.36);
       border-radius: 8px;
-      padding: 4px 8px;
+      padding: 3px 8px;
+    }
+    body.app-theme-uchiha .ost-ai-vibe-wrap {
+      background: rgba(220, 38, 38, 0.10);
+      border-color: rgba(248, 113, 113, 0.38);
+    }
+    .ost-ai-vibe-wrap.is-custom-note {
+      border-style: solid;
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+    body.app-theme-uchiha .ost-ai-vibe-wrap.is-custom-note {
+      border-color: rgba(248, 113, 113, 0.68);
+    }
+    .ost-ai-vibe-lbl {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      white-space: nowrap;
+      user-select: none;
+    }
+    body.app-theme-uchiha .ost-ai-vibe-lbl { color: #fca5a5; }
+    .ost-ai-vibe-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 4px 2px !important;
+      font-size: 0.75rem !important;
+      color: #ecfdf5 !important;
       line-height: 1.35;
     }
-    body.app-theme-uchiha .ost-ai-vibe {
-      color: #fecaca;
-      background: rgba(220, 38, 38, 0.10);
-      border-color: rgba(248, 113, 113, 0.35);
-    }
+    .ost-ai-vibe-input::placeholder { color: rgba(167, 243, 208, 0.50); }
+    body.app-theme-uchiha .ost-ai-vibe-input { color: #fff1f2 !important; }
+    body.app-theme-uchiha .ost-ai-vibe-input::placeholder { color: rgba(254, 202, 202, 0.48); }
 
     .r-ost-select {
       max-width: 230px;
@@ -3948,7 +3976,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Naruto Reader Pro <span class="ver-tag">SHINOBI v2.2.0</span></h1>
+          <h1>Naruto Reader Pro <span class="ver-tag">SHINOBI v2.2.1</span></h1>
           <div class="credit-line">
             <span class="credit-badge">Made by Arshaka</span>
             <span class="tagline-text">5 Elemen Chakra + Kanji, Dojutsu, Buku Bingo &amp; Musik Shinobi</span>
@@ -4150,7 +4178,7 @@
         </div>
 
         <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:11px; line-height:1.48;">
-          Upload <strong>semua MP3 OST Naruto sekaligus</strong> — AI otomatis memilih lagu paling pas untuk setiap adegan cerita saat kamu klik <strong>&#129302; AI</strong> di bab! Kamu juga bisa <strong>kelompokkan mood secara manual</strong> atau isi kolom <strong>&#127919; Tema Khusus</strong> (contoh: di lagu <em>Akatsuki</em> ketik <code>Kagerou</code> agar musik Akatsuki khusus mengiringi organisasi barumu, sementara musik lain diatur Full AI).
+          Upload <strong>semua MP3 OST Naruto sekaligus</strong> — AI otomatis mengatur musik per adegan saat kamu klik <strong>&#129302; AI</strong> di bab! Pakai kotak <strong>&#10024; Arahan AI</strong> untuk memberi prioritas adegan secara fleksibel (mis. <em>prioritaskan saat Hinata bercanda / momen romantis dgn Naruto</em>, tetap boleh dipakai di adegan hangat lain), atau pakai <strong>&#127919; Kunci Khusus</strong> untuk mengunci eksklusif satu tema (mis. <code>Kagerou</code>).
         </div>
 
         <div class="ost-upload-hero">
@@ -4308,7 +4336,7 @@
 
 
     <footer>
-      <strong>Naruto Novel Reader Pro v2.2.0</strong> &bull; Made by Arshaka &bull; 9 Mood Shinobi, Auto-Profil OST AI &amp; Tema Khusus
+      <strong>Naruto Novel Reader Pro v2.2.1</strong> &bull; Made by Arshaka &bull; 9 Mood Shinobi, Edit Arahan AI &amp; Tema Khusus
     </footer>
   </div>
 
@@ -4947,6 +4975,7 @@
           const mood = MOOD_DEFS[val.mood] ? val.mood : ((cached && MOOD_DEFS[cached.mood]) ? cached.mood : guessOstMoodFromTitle(title));
           const triggerKeywords = typeof val.triggerKeywords === 'string' ? val.triggerKeywords : ((cached && cached.triggerKeywords) || '');
           const aiNote = typeof val.aiNote === 'string' ? val.aiNote : ((cached && cached.aiNote) || '');
+          const manualNote = Boolean(val.manualNote || (cached && cached.manualNote));
           // Auto-upgrade old misclassified offline guesses (e.g. "Anger" stuck as "calm") if user never set manualMood
           const upgradedMood = (!val.manualMood && !aiNote && mood === 'calm') ? guessOstMoodFromTitle(title) : mood;
           ostVault.push({
@@ -4957,6 +4986,7 @@
             mood: upgradedMood,
             triggerKeywords,
             aiNote,
+            manualNote,
             manualMood: Boolean(val.manualMood),
             addedAt: val.addedAt || Date.now(),
             url: URL.createObjectURL(val.blob)
@@ -5300,9 +5330,10 @@
         const mood = existing ? existing.mood : ((cached && MOOD_DEFS[cached.mood]) ? cached.mood : guessOstMoodFromTitle(title));
         const triggerKeywords = existing ? (existing.triggerKeywords || '') : ((cached && cached.triggerKeywords) || '');
         const aiNote = existing ? (existing.aiNote || '') : ((cached && cached.aiNote) || '');
+        const manualNote = existing ? Boolean(existing.manualNote) : Boolean(cached && cached.manualNote);
         const manualMood = existing ? existing.manualMood : Boolean(cached && cached.manualMood);
 
-        const rec = { id, name: file.name, title, sizeKB, mood, triggerKeywords, aiNote, manualMood, addedAt: Date.now(), blob: file };
+        const rec = { id, name: file.name, title, sizeKB, mood, triggerKeywords, aiNote, manualNote, manualMood, addedAt: Date.now(), blob: file };
         if (db) {
           await new Promise(resolve => {
             try {
@@ -5320,7 +5351,7 @@
           Object.assign(existing, { name: file.name, sizeKB, url });
           updatedCount++;
         } else {
-          ostVault.push({ id, name: file.name, title, sizeKB, mood, triggerKeywords, aiNote, manualMood, addedAt: rec.addedAt, url });
+          ostVault.push({ id, name: file.name, title, sizeKB, mood, triggerKeywords, aiNote, manualNote, manualMood, addedAt: rec.addedAt, url });
           addedCount++;
         }
       }
@@ -5346,11 +5377,13 @@
       }
       if (typeof patch.aiNote === 'string') {
         tr.aiNote = patch.aiNote.trim();
+        tr.manualNote = (typeof patch.manualNote === 'boolean') ? patch.manualNote : Boolean(tr.aiNote);
       }
       ostMetaCache[tr.title.toLowerCase()] = {
         mood: tr.mood,
         triggerKeywords: tr.triggerKeywords || '',
         aiNote: tr.aiNote || '',
+        manualNote: Boolean(tr.manualNote),
         manualMood: tr.manualMood
       };
       saveOstMetaCache();
@@ -5368,6 +5401,7 @@
                 cur.mood = tr.mood;
                 cur.triggerKeywords = tr.triggerKeywords;
                 cur.aiNote = tr.aiNote || '';
+                cur.manualNote = Boolean(tr.manualNote);
                 cur.manualMood = tr.manualMood;
                 st.put(cur, `vault:${id}`);
               }
@@ -5459,9 +5493,15 @@
           if (!entry) continue;
           const m = typeof entry === 'string' ? entry : (entry.m || '');
           const v = typeof entry === 'object' && entry.v ? String(entry.v).trim().slice(0, 90) : '';
-          const patch = { manualMood: false };
-          if (m && MOOD_DEFS[m]) patch.mood = m;
-          if (v) patch.aiNote = v;
+          const patch = {};
+          if (m && MOOD_DEFS[m] && !ostVault[i].manualMood) {
+            patch.mood = m;
+            patch.manualMood = false;
+          }
+          if (v && !(ostVault[i].manualNote && ostVault[i].aiNote)) {
+            patch.aiNote = v;
+            patch.manualNote = false;
+          }
           if (patch.mood || patch.aiNote) {
             updated++;
             await updateOstTrackMeta(ostVault[i].id, patch, true);
@@ -6565,7 +6605,7 @@
         const vaultPromptLines = ostVault.length
           ? ostVault.map((t, idx) => {
               const kws = parseTriggerKeywords(t.triggerKeywords);
-              const vibePart = t.aiNote ? ` — ${t.aiNote}` : '';
+              const vibePart = t.aiNote ? (t.manualNote ? ` — [ARAHAN PENULIS: ${t.aiNote}]` : ` — ${t.aiNote}`) : '';
               const ruleNote = kws.length
                 ? ` <<ATURAN KHUSUS: WAJIB & KHUSUS untuk kemunculan/adegan "${kws.join(' / ')}" (menggantikan tema lama lagu ini), JANGAN pakai di adegan biasa!>>`
                 : '';
@@ -7026,20 +7066,35 @@ ${err.message}`, 'err');
         trigInp.type = 'text';
         trigInp.value = tr.triggerKeywords || '';
         trigInp.placeholder = isAkatsukiHint
-          ? '🎯 Ganti tema Akatsuki? Ketik: Kagerou'
-          : '🎯 Tema khusus (opsional, mis. Kagerou / Sasuke)';
-        trigInp.onchange = () => updateOstTrackMeta(tr.id, { triggerKeywords: trigInp.value });
+          ? '🎯 Kunci eksklusif (ketik: Kagerou)'
+          : '🎯 Kunci eksklusif (opsional, mis. Kagerou)';
+        trigInp.onchange = () => {
+          updateOstTrackMeta(tr.id, { triggerKeywords: trigInp.value });
+          showToast(trigInp.value.trim() ? `🎯 "${tr.title}" dikunci khusus` : `🎯 Kunci khusus "${tr.title}" dilepas`);
+        };
 
         ctrls.appendChild(sel);
         ctrls.appendChild(trigInp);
 
+        const vibeWrap = document.createElement('div');
+        vibeWrap.className = 'ost-ai-vibe-wrap' + (tr.manualNote && tr.aiNote ? ' is-custom-note' : '');
+        const vibeLbl = document.createElement('span');
+        vibeLbl.className = 'ost-ai-vibe-lbl';
+        vibeLbl.textContent = tr.manualNote && tr.aiNote ? '✏️ Arahan:' : '✨ Nuansa AI:';
+        const vibeInp = document.createElement('input');
+        vibeInp.type = 'text';
+        vibeInp.className = 'ost-ai-vibe-input';
+        vibeInp.value = tr.aiNote || '';
+        vibeInp.placeholder = 'Edit arahan fleksibel AI (mis. prioritaskan saat Hinata bercanda / romantis dgn Naruto)';
+        vibeInp.onchange = () => {
+          updateOstTrackMeta(tr.id, { aiNote: vibeInp.value, manualNote: Boolean(vibeInp.value.trim()) });
+          showToast(`✨ Arahan AI untuk "${tr.title}" tersimpan!`);
+        };
+        vibeWrap.appendChild(vibeLbl);
+        vibeWrap.appendChild(vibeInp);
+
         card.appendChild(top);
-        if (tr.aiNote) {
-          const vibeEl = document.createElement('div');
-          vibeEl.className = 'ost-ai-vibe';
-          vibeEl.textContent = `✨ Nuansa AI: ${tr.aiNote}`;
-          card.appendChild(vibeEl);
-        }
+        card.appendChild(vibeWrap);
         card.appendChild(ctrls);
         wrap.appendChild(card);
       });
@@ -11646,7 +11701,17 @@ ${err.message}`, 'err');
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        let swReloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (hadController && !swReloaded) {
+            swReloaded = true;
+            window.location.reload();
+          }
+        });
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
   </script>
