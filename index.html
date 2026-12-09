@@ -2,9 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe0" />
-  <meta name="description" content="Naruto Novel Reader Pro Kyubi 5.0.1 — Made by Arshaka. 6 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
+  <meta name="description" content="Naruto Novel Reader Pro Kyubi 5.5.1 — Made by Arshaka. 6 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Naruto Novel Reader Pro Kyubi 5.0.1 — Made by Arshaka | 6 Ilustrasi Sinematik &amp; Tema Konoha</title>
+  <title>Naruto Novel Reader Pro Kyubi 5.5.1 — Made by Arshaka | 6 Ilustrasi Sinematik &amp; Tema Konoha</title>
   <style>
     :root {
       --bg: #0a0e17;
@@ -4618,6 +4618,126 @@
     }
     .illus-slot-thumb.sketch-prev img { filter: grayscale(1) contrast(1.12); }
 
+
+    /* ===================================================== */
+    /* KYUBI 5.5: BUKU BINGO RAPI (NAMA URUT A-Z + PROFIL AI)*/
+    /* ===================================================== */
+    .bingo-name-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 8px;
+    }
+    .bingo-name-btn {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--codex-col, #38bdf8);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .bingo-name-btn:hover {
+      border-color: var(--codex-col, var(--gold));
+      background: var(--surface-elevated);
+      transform: translateY(-1px);
+    }
+    .bingo-name-btn:active { transform: scale(0.97); }
+    .bingo-name-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .bingo-name-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bingo-name-arrow {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    body.app-theme-konoha .bingo-name-btn {
+      background: #fffdf7;
+      border-color: rgba(146, 64, 14, 0.22);
+      border-left-color: var(--codex-col, #ea580c);
+      color: #271a0e;
+    }
+    body.app-theme-konoha .bingo-name-btn:hover {
+      background: #fff6e3;
+    }
+
+    .bingo-prof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .bingo-prof-grid { grid-template-columns: 1fr; } }
+    .bingo-prof-cell {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+    .bingo-prof-cell strong {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .bingo-prof-cell span {
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.4;
+      display: block;
+    }
+    .bingo-scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .bingo-scene-item {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.79rem;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+    .bingo-scene-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .bingo-scene-chap {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
     footer { text-align: center; margin-top: 22px; font-size: 0.75rem; color: var(--text-muted); }
   </style>
 </head>
@@ -4638,7 +4758,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Naruto Reader Pro <span class="ver-tag">KYUBI 5.0.1</span></h1>
+          <h1>Naruto Reader Pro <span class="ver-tag">KYUBI 5.5.1</span></h1>
           <div class="credit-line">
             <span class="credit-badge">Made by Arshaka</span>
             <span class="tagline-text">6 Sketsa Sinematik, 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi</span>
@@ -4804,18 +4924,21 @@
         </div>
       </div>
 
-      <!-- ENSIKLOPEDIA TOKOH (CHARACTER CODEX) -->
+      <!-- BUKU BINGO PRO (TERINTEGRASI AI — DAFTAR NAMA RAPI A-Z) -->
       <div class="card">
         <div class="card-head">
           <div class="card-title">
-            <span>&#128214; Buku Bingo (Bingo Book Shinobi)</span>
+            <span>&#128214; Buku Bingo Shinobi</span>
           </div>
-          <span class="pill info" id="codexCountPill">0 tokoh</span>
+          <div class="btn-group">
+            <span class="pill info" id="codexCountPill">0 nama</span>
+            <button type="button" class="btn-mini purple" id="btnAiSyncBingo" onclick="aiSyncBingoBook()">&#10024; Rapikan &amp; Isi AI</button>
+          </div>
         </div>
         <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">
-          Semua shinobi yang muncul di bab-babmu otomatis tercatat di Buku Bingo lengkap dengan warna dialognya. Catat Desa, Peringkat (Genin/Jonin/Kage/Akatsuki) &amp; Jutsu Andalan mereka!
+          Daftar nama tokoh tersusun rapi (A&ndash;Z). <strong>Ketuk nama</strong> untuk membuka jendela profil, status, dan jejak adegan sampai bab terakhir.
         </div>
-        <div class="codex-list" id="characterCodexList"></div>
+        <div class="bingo-name-grid" id="characterCodexList"></div>
       </div>
     </section>
 
@@ -4995,7 +5118,7 @@
 
 
     <footer>
-      <strong>Naruto Novel Reader Pro Kyubi 5.0.1</strong> &bull; Made by Arshaka &bull; 6 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
+      <strong>Naruto Novel Reader Pro Kyubi 5.5.1</strong> &bull; Made by Arshaka &bull; 6 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
     </footer>
   </div>
 
@@ -5439,6 +5562,45 @@
     </div>
   </div>
 
+  <!-- BUKU BINGO PROFILE MODAL (KYUBI 5.5) -->
+  <div class="studio-modal-backdrop hidden" id="bingoModalBackdrop" onclick="if(event.target===this)closeBingoProfileModal()">
+    <div class="studio-modal-box" style="max-width:620px;">
+      <div class="card-head" style="margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+          <span id="bingoModalSwatch" class="char-chip-swatch" style="width:14px; height:14px;"></span>
+          <div style="min-width:0;">
+            <div class="card-title" id="bingoModalName" style="font-size:1.05rem;">Nama Tokoh</div>
+            <div id="bingoModalSub" style="font-size:0.73rem; color:var(--text-muted); margin-top:1px;">Profil Buku Bingo</div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-mini purple" id="btnBingoAiOne" onclick="aiUpdateSingleBingoProfile()">&#10024; Update AI</button>
+          <button type="button" class="btn-mini danger" onclick="closeBingoProfileModal()">&#10005; Tutup</button>
+        </div>
+      </div>
+
+      <div class="bingo-prof-grid" id="bingoModalGrid"></div>
+
+      <div class="modal-section" style="padding:11px 12px; margin-bottom:11px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <strong style="font-size:0.82rem; color:var(--gold);">&#128220; Jejak Adegan Sampai Bab Terakhir</strong>
+          <span class="pill" id="bingoSceneCountPill">0 adegan</span>
+        </div>
+        <div class="bingo-scene-list" id="bingoModalScenes"></div>
+      </div>
+
+      <div class="modal-section" style="padding:11px 12px; margin-bottom:10px;">
+        <label class="field-label" for="bingoModalNoteInput">&#128221; Catatan Pribadi (Opsional)</label>
+        <input type="text" id="bingoModalNoteInput" placeholder="Tambahkan catatan pribadi tentang tokoh ini..." oninput="onBingoModalNoteInput(this.value)" />
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-mini info" id="btnBingoCycleColor" onclick="cycleBingoModalColor()">&#127912; Ganti Warna Dialog</button>
+        <button type="button" class="btn-mini danger" onclick="deleteBingoModalChar()">&#128465; Hapus dari Buku Bingo</button>
+      </div>
+    </div>
+  </div>
+
   <!-- FULLSCREEN ILLUSTRATION ZOOM LIGHTBOX -->
   <div class="illus-lightbox-backdrop hidden" id="illusLightbox" onclick="closeIllusLightbox()">
     <button type="button" class="illus-lightbox-close" onclick="closeIllusLightbox()">&#10005; Tutup</button>
@@ -5458,6 +5620,7 @@
     const CHAR_COLORS_KEY = 'naruto_reader_pro_v1_char_colors';
     const QUOTES_KEY = 'naruto_reader_pro_v1_quotes';
     const CHAR_NOTES_KEY = 'naruto_reader_pro_v1_char_notes';
+    const BINGO_PROFILES_KEY = 'naruto_reader_pro_v55_bingo_profiles';
 
     let episodeList = []; // { id, episode, bab, title, content, scrollRatio, createdAt }
     let editingId = null;
@@ -9108,9 +9271,44 @@ ${err.message}`, 'err');
       showToast('Semua kutipan dihapus');
     }
 
-    // 7. CHARACTER CODEX (ENSIKLOPEDIA TOKOH DI MENU 2)
+    // 7. BUKU BINGO PRO (KYUBI 5.5 — DAFTAR NAMA URUT A-Z + PROFIL MODAL + AI)
+    let bingoProfiles = {}; // lowercase key -> { affiliation, rank, role, status, location, jutsu, scenes: [{chap, summary}], updatedAt }
+    let activeBingoCharKey = null;
+
     function saveCharNotes() {
       try { localStorage.setItem(CHAR_NOTES_KEY, JSON.stringify(charNotes)); } catch (e) {}
+    }
+
+    function saveBingoProfiles() {
+      try { localStorage.setItem(BINGO_PROFILES_KEY, JSON.stringify(bingoProfiles)); } catch (e) {}
+    }
+
+    function loadBingoProfiles() {
+      try {
+        const raw = localStorage.getItem(BINGO_PROFILES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') bingoProfiles = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function purgeSampleLegacyNames() {
+      const legacy = ['sinta', 'rama', 'dito', 'kak sinta', 'suster yeni'];
+      const allContent = episodeList.map(e => String(e.content || '').toLowerCase()).join(' ');
+      let changed = false;
+      legacy.forEach(nm => {
+        if (!allContent.includes(nm)) {
+          if (characterColors[nm]) { delete characterColors[nm]; changed = true; }
+          if (charNotes[nm]) { delete charNotes[nm]; changed = true; }
+          if (bingoProfiles[nm]) { delete bingoProfiles[nm]; changed = true; }
+        }
+      });
+      if (changed) {
+        saveCharacterColors();
+        saveCharNotes();
+        saveBingoProfiles();
+      }
     }
 
     function updateCharCodexNote(key, val) {
@@ -9123,60 +9321,319 @@ ${err.message}`, 'err');
       const pill = document.getElementById('codexCountPill');
       if (!wrap) return;
 
-      const entries = Object.entries(characterColors).filter(([, r]) => r && r.displayName);
-      if (pill) pill.textContent = `${entries.length} tokoh`;
+      const entries = Object.entries(characterColors)
+        .filter(([, r]) => r && r.displayName)
+        .sort((a, b) => a[1].displayName.localeCompare(b[1].displayName, 'id'));
+
+      if (pill) pill.textContent = `${entries.length} nama`;
 
       if (!entries.length) {
-        wrap.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:12px;">Belum ada tokoh tercatat. Tambahkan bab cerita atau nama karakter di atas.</div>';
+        wrap.innerHTML = '<div style="grid-column:1/-1; font-size:0.78rem; color:var(--text-muted); text-align:center; padding:14px;">Belum ada tokoh tercatat. Tambahkan bab cerita atau klik ✨ Rapikan &amp; Isi AI.</div>';
         return;
       }
 
       wrap.innerHTML = '';
       entries.forEach(([key, rec]) => {
         const pal = CHAR_PALETTE[(rec.colorIdx || 0) % CHAR_PALETTE.length];
-        const chCount = episodeList.filter(ep => {
-          const nm = rec.displayName.toLowerCase();
-          if (Array.isArray(ep.aiCanonChars) && ep.aiCanonChars.some(c => c.toLowerCase() === nm)) return true;
-          return String(ep.content || '').toLowerCase().includes(nm);
-        }).length;
-
-        const card = document.createElement('div');
-        card.className = 'codex-card';
-        card.style.setProperty('--codex-col', pal.hex);
-
-        const head = document.createElement('div');
-        head.className = 'codex-head';
-        const nmSpan = document.createElement('span');
-        nmSpan.className = 'codex-name';
-        nmSpan.innerHTML = `<span class="char-chip-swatch" style="background:${pal.hex}; box-shadow:0 0 6px ${pal.hex};"></span><span>${escapeHtml(rec.displayName)}</span>`;
-        const grp = document.createElement('div');
-        grp.className = 'btn-group';
-        const cntPill = document.createElement('span');
-        cntPill.className = 'pill';
-        cntPill.textContent = `${chCount} bab`;
-        const colBtn = document.createElement('button');
-        colBtn.type = 'button';
-        colBtn.className = 'btn-mini';
-        colBtn.style.padding = '3px 8px';
-        colBtn.style.fontSize = '0.7rem';
-        colBtn.textContent = 'Ganti Warna';
-        colBtn.onclick = () => cycleCharacterColor(key);
-        grp.appendChild(cntPill);
-        grp.appendChild(colBtn);
-        head.appendChild(nmSpan);
-        head.appendChild(grp);
-
-        const inp = document.createElement('input');
-        inp.type = 'text';
-        inp.className = 'codex-note-input';
-        inp.placeholder = `Catatan Buku Bingo ${rec.displayName} (Desa, Peringkat: Genin/Jonin/Kage, Jutsu Andalan)...`;
-        inp.value = charNotes[key] || '';
-        inp.oninput = () => updateCharCodexNote(key, inp.value);
-
-        card.appendChild(head);
-        card.appendChild(inp);
-        wrap.appendChild(card);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bingo-name-btn';
+        btn.style.setProperty('--codex-col', pal.hex);
+        btn.onclick = () => openBingoProfileModal(key);
+        btn.innerHTML = `
+          <span class="bingo-name-left">
+            <span class="char-chip-swatch" style="background:${pal.hex}; box-shadow:0 0 6px ${pal.hex};"></span>
+            <span class="bingo-name-text">${escapeHtml(rec.displayName)}</span>
+          </span>
+          <span class="bingo-name-arrow">&#8250;</span>
+        `;
+        wrap.appendChild(btn);
       });
+    }
+
+    function collectOfflineScenesForChar(displayName) {
+      const nmLow = String(displayName || '').toLowerCase();
+      const scenes = [];
+      const sortedEps = [...episodeList].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      sortedEps.forEach(ep => {
+        let stateHit = null;
+        if (Array.isArray(ep.aiCharStates)) {
+          stateHit = ep.aiCharStates.find(c => c && c.n && (c.n.toLowerCase() === nmLow || c.n.toLowerCase().includes(nmLow) || nmLow.includes(c.n.toLowerCase())));
+        }
+        const inCanon = Array.isArray(ep.aiCanonChars) && ep.aiCanonChars.some(c => c.toLowerCase() === nmLow);
+        const inText = String(ep.content || '').toLowerCase().includes(nmLow);
+        if (stateHit || inCanon || inText) {
+          let summary = '';
+          if (stateHit) {
+            summary = [stateHit.l ? `Lokasi: ${stateHit.l}` : '', stateHit.s || ''].filter(Boolean).join(' — ');
+          } else if (Array.isArray(ep.aiRecap)) {
+            const relRecap = ep.aiRecap.find(r => String(r || '').toLowerCase().includes(nmLow));
+            if (relRecap) summary = relRecap;
+          }
+          if (!summary) summary = 'Muncul dalam bab ini.';
+          scenes.push({ epId: ep.id, chap: `${ep.episode} · ${ep.bab}`, title: ep.title, summary });
+        }
+      });
+      return scenes;
+    }
+
+    function openBingoProfileModal(key) {
+      const rec = characterColors[key];
+      if (!rec) return;
+      activeBingoCharKey = key;
+      const pal = CHAR_PALETTE[(rec.colorIdx || 0) % CHAR_PALETTE.length];
+      const prof = bingoProfiles[key] || {};
+      const offlineScenes = collectOfflineScenesForChar(rec.displayName);
+
+      // Infer latest status/location from latest episode's aiCharStates if AI Bingo hasn't filled yet
+      let latestState = null;
+      for (let i = episodeList.length - 1; i >= 0; i--) {
+        const ep = episodeList[i];
+        if (Array.isArray(ep.aiCharStates)) {
+          const hit = ep.aiCharStates.find(c => c && c.n && c.n.toLowerCase() === rec.displayName.toLowerCase());
+          if (hit) { latestState = hit; break; }
+        }
+      }
+
+      document.getElementById('bingoModalSwatch').style.background = pal.hex;
+      document.getElementById('bingoModalSwatch').style.boxShadow = `0 0 8px ${pal.hex}`;
+      document.getElementById('bingoModalName').textContent = rec.displayName;
+      document.getElementById('bingoModalSub').textContent = `Muncul di ${offlineScenes.length} bab · Warna Dialog: ${pal.name}`;
+
+      const grid = document.getElementById('bingoModalGrid');
+      const cells = [
+        { k: 'Desa / Afiliasi', v: prof.affiliation || 'Belum dipindai AI' },
+        { k: 'Peringkat / Peran', v: [prof.rank, prof.role].filter(Boolean).join(' · ') || 'Belum dipindai AI' },
+        { k: 'Status Terkini', v: prof.status || (latestState && latestState.s) || 'Aktif dalam cerita' },
+        { k: 'Lokasi Terakhir', v: prof.location || (latestState && latestState.l) || '—' },
+        { k: 'Jutsu / Kemampuan', v: prof.jutsu || '—' },
+        { k: 'Hubungan / Catatan AI', v: prof.relation || '—' }
+      ];
+      grid.innerHTML = cells.map(c => `<div class="bingo-prof-cell"><strong>${escapeHtml(c.k)}</strong><span>${escapeHtml(c.v)}</span></div>`).join('');
+
+      const scenesBox = document.getElementById('bingoModalScenes');
+      const aiScenes = Array.isArray(prof.scenes) && prof.scenes.length ? prof.scenes : null;
+      const listToShow = aiScenes
+        ? aiScenes.map(s => ({ chap: s.chap || 'Bab', summary: s.summary || '', epId: '' }))
+        : offlineScenes;
+
+      document.getElementById('bingoSceneCountPill').textContent = `${listToShow.length} adegan`;
+      if (!listToShow.length) {
+        scenesBox.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:10px;">Belum ada jejak adegan tercatat. Klik <strong>✨ Update AI</strong> di kanan atas.</div>';
+      } else {
+        scenesBox.innerHTML = listToShow.map(sc => `
+          <div class="bingo-scene-item">
+            <div class="bingo-scene-head">
+              <span class="bingo-scene-chap">${escapeHtml(sc.chap)}${sc.title ? ` — ${escapeHtml(sc.title)}` : ''}</span>
+              ${sc.epId ? `<button type="button" class="btn-mini gold" style="padding:2px 7px; font-size:0.68rem;" onclick="closeBingoProfileModal();openReader('${sc.epId}', false)">Buka Bab</button>` : ''}
+            </div>
+            <div>${escapeHtml(sc.summary)}</div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('bingoModalNoteInput').value = charNotes[key] || '';
+      document.getElementById('bingoModalBackdrop').classList.remove('hidden');
+    }
+
+    function closeBingoProfileModal() {
+      document.getElementById('bingoModalBackdrop').classList.add('hidden');
+      activeBingoCharKey = null;
+    }
+
+    function onBingoModalNoteInput(val) {
+      if (!activeBingoCharKey) return;
+      updateCharCodexNote(activeBingoCharKey, val);
+    }
+
+    function cycleBingoModalColor() {
+      if (!activeBingoCharKey) return;
+      cycleCharacterColor(activeBingoCharKey);
+      openBingoProfileModal(activeBingoCharKey);
+    }
+
+    function deleteBingoModalChar() {
+      if (!activeBingoCharKey) return;
+      const k = activeBingoCharKey;
+      const nm = (characterColors[k] && characterColors[k].displayName) || k;
+      if (!confirm(`Hapus "${nm}" dari Buku Bingo?`)) return;
+      delete bingoProfiles[k];
+      delete charNotes[k];
+      saveBingoProfiles();
+      saveCharNotes();
+      closeBingoProfileModal();
+      removeCharacterColor(k);
+    }
+
+    function buildChaptersDigestForBingo(maxChars = 16000) {
+      const sortedEps = [...episodeList].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      if (!sortedEps.length) return '';
+      const perEp = Math.max(400, Math.floor(maxChars / sortedEps.length));
+      return sortedEps.map(ep => {
+        const parts = [`[${ep.episode} · ${ep.bab}: ${ep.title}]`];
+        if (Array.isArray(ep.aiRecap) && ep.aiRecap.length) {
+          parts.push('Recap: ' + ep.aiRecap.join(' | '));
+        }
+        if (Array.isArray(ep.aiCharStates) && ep.aiCharStates.length) {
+          parts.push('Tokoh: ' + ep.aiCharStates.map(c => `${c.n}(${c.l || '-'}): ${c.s || '-'}`).join('; '));
+        }
+        if (parts.length === 1) {
+          const txt = String(ep.content || '').replace(/\s+/g, ' ').trim();
+          parts.push(txt.slice(0, perEp));
+        }
+        return parts.join('\n').slice(0, perEp + 250);
+      }).join('\n---\n');
+    }
+
+    async function aiSyncBingoBook() {
+      if (!(aiConfig.apiKey || '').trim()) {
+        openStudioSettingsModal();
+        showToast('Pasang Gemini API Key dulu di Menu 3 (Musik)', true);
+        return;
+      }
+      if (!episodeList.length) {
+        showToast('Tambahkan minimal 1 bab cerita dulu sebelum mengisi Buku Bingo AI', true);
+        return;
+      }
+      if (isAiScanning) {
+        showToast('Scan AI lain sedang berjalan, tunggu sebentar', true);
+        return;
+      }
+
+      isAiScanning = true;
+      aiScanCancelled = false;
+      const btn = document.getElementById('btnAiSyncBingo');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Merapikan...'; }
+      updateAiScanProgress(true, 28, '📖 Merapikan & Mengisi Buku Bingo AI...', `Menganalisis tokoh & jejak adegan dari ${episodeList.length} bab...`, true);
+
+      try {
+        const curNames = Object.values(characterColors).map(r => r && r.displayName).filter(Boolean);
+        const digest = buildChaptersDigestForBingo(18000);
+        const prompt = [
+          'Kamu Editor Buku Bingo Novel Naruto. Tugasmu:',
+          '1. Rapikan daftar tokoh: ambil HANYA nama tokoh asli yang benar-benar ada di cerita novel di bawah (BUANG nama nyasar/bukan tokoh seperti Sinta, Rama, Dito, atau kata benda/lokasi, dan gabungkan duplikat panggilan).',
+          '2. Untuk setiap tokoh (maks 25 tokoh utama/penting), buatkan profil lengkap & jejak adegan kronologis sampai bab terakhir.',
+          'Balas HANYA JSON valid:',
+          '{',
+          '  "keep": ["Naruto", "Sasuke"],',
+          '  "profiles": {',
+          '    "Naruto": {',
+          '      "affiliation": "Konohagakure",',
+          '      "rank": "Genin / Chunin / Jonin / Kage / dll",',
+          '      "role": "Peran singkat dalam cerita",',
+          '      "status": "Kondisi & perkembangan terkini di bab terakhir",',
+          '      "location": "Lokasi terakhir",',
+          '      "jutsu": "Jutsu / kemampuan yang sudah ditunjukkan",',
+          '      "relation": "Hubungan penting dengan tokoh lain",',
+          '      "scenes": [{"chap": "Bab 1", "summary": "Ringkasan 1 kalimat adegan penting tokoh ini di bab tsb"}]',
+          '    }',
+          '  }',
+          '}',
+          '',
+          curNames.length ? `Nama tercatat saat ini (saring & rapikan): ${curNames.join(', ')}` : '',
+          'ISI / RINGKASAN BAB-BAB NOVEL:',
+          digest
+        ].filter(Boolean).join('\n');
+
+        const res = await callGeminiJSON(prompt, null, { temperature: 0.2, maxOutputTokens: 6144, retries: 1, timeoutMs: 55000 });
+        const keepList = Array.isArray(res.keep) ? res.keep.map(x => String(x || '').trim()).filter(Boolean) : [];
+        const profMap = (res && res.profiles && typeof res.profiles === 'object') ? res.profiles : {};
+
+        if (keepList.length) {
+          const keepLowSet = new Set(keepList.map(x => x.toLowerCase()));
+          // Remove noisy / non-existent characters not in keepList
+          Object.keys(characterColors).forEach(k => {
+            if (!keepLowSet.has(k)) delete characterColors[k];
+          });
+          keepList.forEach(nm => {
+            getCharacterColorIdx(nm);
+          });
+        }
+
+        Object.entries(profMap).forEach(([rawNm, p]) => {
+          const nm = String(rawNm || '').trim();
+          if (!nm || !p || typeof p !== 'object') return;
+          getCharacterColorIdx(nm);
+          const k = nm.toLowerCase();
+          bingoProfiles[k] = {
+            affiliation: String(p.affiliation || '').trim(),
+            rank: String(p.rank || '').trim(),
+            role: String(p.role || '').trim(),
+            status: String(p.status || '').trim(),
+            location: String(p.location || '').trim(),
+            jutsu: String(p.jutsu || '').trim(),
+            relation: String(p.relation || '').trim(),
+            scenes: Array.isArray(p.scenes) ? p.scenes.slice(0, 15).map(s => ({
+              chap: String((s && s.chap) || 'Bab').trim(),
+              summary: String((s && s.summary) || '').trim()
+            })).filter(s => s.summary) : [],
+            updatedAt: Date.now()
+          };
+        });
+
+        saveCharacterColors();
+        saveBingoProfiles();
+        renderEditorCharRoster();
+        renderCharacterCodex();
+
+        updateAiScanProgress(true, 100, '✅ Buku Bingo Selesai Dirapikan!', `${Object.keys(characterColors).length} tokoh rapi A–Z lengkap dengan profil & jejak adegan.`, false);
+        setTimeout(() => updateAiScanProgress(false), 2000);
+        showToast('✨ Buku Bingo berhasil dirapikan & diisi AI!');
+      } catch (err) {
+        updateAiScanProgress(false);
+        if (!aiScanCancelled) showToast('Gagal mengisi Buku Bingo AI: ' + err.message, true);
+      } finally {
+        isAiScanning = false;
+        activeAiScanCtrl = null;
+        if (btn) { btn.disabled = false; btn.innerHTML = '&#10024; Rapikan &amp; Isi AI'; }
+      }
+    }
+
+    async function aiUpdateSingleBingoProfile() {
+      if (!activeBingoCharKey) return;
+      const rec = characterColors[activeBingoCharKey];
+      if (!rec) return;
+      if (!(aiConfig.apiKey || '').trim()) {
+        openStudioSettingsModal();
+        showToast('Pasang Gemini API Key dulu di Menu 3 (Musik)', true);
+        return;
+      }
+      const btn = document.getElementById('btnBingoAiOne');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      try {
+        const digest = buildChaptersDigestForBingo(16000);
+        const prompt = [
+          `Kamu Editor Buku Bingo Novel Naruto. Buatkan profil lengkap & jejak adegan kronologis sampai bab terakhir khusus untuk tokoh "${rec.displayName}".`,
+          'Balas HANYA JSON valid:',
+          '{"affiliation":"...","rank":"...","role":"...","status":"...","location":"...","jutsu":"...","relation":"...","scenes":[{"chap":"Bab 1","summary":"..."}]}',
+          '',
+          digest
+        ].join('\n');
+        const p = await callGeminiJSON(prompt, null, { temperature: 0.2, maxOutputTokens: 2048, retries: 1, timeoutMs: 40000 });
+        if (p && typeof p === 'object') {
+          bingoProfiles[activeBingoCharKey] = {
+            affiliation: String(p.affiliation || '').trim(),
+            rank: String(p.rank || '').trim(),
+            role: String(p.role || '').trim(),
+            status: String(p.status || '').trim(),
+            location: String(p.location || '').trim(),
+            jutsu: String(p.jutsu || '').trim(),
+            relation: String(p.relation || '').trim(),
+            scenes: Array.isArray(p.scenes) ? p.scenes.slice(0, 15).map(s => ({
+              chap: String((s && s.chap) || 'Bab').trim(),
+              summary: String((s && s.summary) || '').trim()
+            })).filter(s => s.summary) : [],
+            updatedAt: Date.now()
+          };
+          saveBingoProfiles();
+          openBingoProfileModal(activeBingoCharKey);
+          showToast(`✨ Profil "${rec.displayName}" diperbarui!`);
+        }
+      } catch (err) {
+        showToast('Gagal update profil AI: ' + err.message, true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '&#10024; Update AI'; }
+      }
     }
 
     // 8. BACKUP & RESTORE NOVEL (.JSON — 100% AMAN & OFFLINE)
@@ -10753,7 +11210,7 @@ ${err.message}`, 'err');
       if (!stage) return;
       const def = FX_ELEMENT_DEFS[elKey];
       const parsed = parseStrictJurusParagraph(def.sample);
-      stage.innerHTML = buildJurusCardHtml(parsed, 0, 'Sinta', true, '');
+      stage.innerHTML = buildJurusCardHtml(parsed, 0, 'Naruto', true, '');
       const card = stage.querySelector('.fx-jurus-card');
       if (card && triggerBurst) {
         // Call synchronously inside click gesture so Android Chrome plays SFX immediately!
@@ -11522,13 +11979,13 @@ ${err.message}`, 'err');
         if (lbl) lbl.textContent = 'Live dari naskah editor-mu';
       } else {
         previewParas = [
-          'Sinta mengetuk pelan amplop merah di atas meja sambil menatap Rama.',
-          '“Jumlah misi di zona pinggiran meningkat dua kali lipat tahun ini.”',
-          '“Hebat banget, Kak Sinta tahu semuanya!” puji Dito kagum.',
-          '“Tenang saja, kita bereskan dalam tiga puluh detik,” sahut Rama santai.'
+          'Sakura mengetuk pelan gulungan misi di atas meja sambil menatap Sasuke.',
+          '“Laporan pergerakan musuh di perbatasan meningkat dua kali lipat minggu ini.”',
+          '“Tenang saja, serahkan padaku, dattebayo!” seru Naruto bersemangat.',
+          '“Jangan gegabah, kita ikuti rencananya dulu,” sahut Sasuke dingin.'
         ];
-        previewSpeakers = detectSpeakersForParagraphs(previewParas);
-        if (lbl) lbl.textContent = 'Contoh pratinjau 3 karakter (tempel cerita untuk lihat aslimu)';
+        previewSpeakers = ['', 'Sakura', 'Naruto', 'Sasuke'];
+        if (lbl) lbl.textContent = 'Contoh pratinjau 3 shinobi (tempel cerita untuk lihat aslimu)';
       }
 
       const altC = { n: 0 };
@@ -11555,7 +12012,9 @@ ${err.message}`, 'err');
       if (menu === 'dialog') {
         syncDlgCustomizerUI();
         renderDlgLivePreview();
-        renderCharacterCodex();
+        loadBingoProfiles();
+      purgeSampleLegacyNames();
+      renderCharacterCodex();
       } else if (menu === 'music') {
         syncMusicMenuUI();
       } else if (menu === 'library') {
@@ -11940,6 +12399,7 @@ ${err.message}`, 'err');
       stopRAutoScroll();
       stopAllBgmAudio();
       exitLandscapeMode(true);
+      exitImmersiveFullscreen();
       document.getElementById('readerOverlay').classList.add('hidden', 'zen-hide');
       renderLibraryList();
     }
@@ -11969,6 +12429,34 @@ ${err.message}`, 'err');
       }
     }
 
+    function requestImmersiveFullscreen() {
+      try {
+        const el = document.documentElement;
+        if (document.fullscreenElement || document.webkitFullscreenElement) return;
+        if (el.requestFullscreen) {
+          const p = el.requestFullscreen({ navigationUI: 'hide' });
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } else if (el.webkitRequestFullscreen) {
+          el.webkitRequestFullscreen();
+        }
+      } catch (e) {}
+    }
+
+    function exitImmersiveFullscreen() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          const p = document.exitFullscreen();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (isPaginatedMode()) scheduleRepaginate();
+    });
+
     function toggleRZen() {
       const ov = document.getElementById('readerOverlay');
       const isZen = ov.classList.toggle('zen-hide');
@@ -11976,6 +12464,9 @@ ${err.message}`, 'err');
         hideRSettings();
         hideREffects();
         document.getElementById('rBgmDrawer').classList.add('hidden');
+        requestImmersiveFullscreen();
+      } else {
+        exitImmersiveFullscreen();
       }
       if (isPaginatedMode()) scheduleRepaginate();
     }
