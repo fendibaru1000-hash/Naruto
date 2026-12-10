@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe0" />
-  <meta name="description" content="Naruto Novel Reader Pro Kyubi 5.7.3 — Made by Arshaka. 12 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
+  <meta name="description" content="Naruto Novel Reader Pro Kyubi Final — Made by Arshaka. 12 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Naruto Novel Reader Pro Kyubi 5.7.3 — Made by Arshaka | 12 Ilustrasi Sinematik &amp; Tema Konoha</title>
+  <title>Naruto Novel Reader Pro Kyubi Final — Made by Arshaka | 12 Ilustrasi Sinematik &amp; Tema Konoha</title>
   <style>
     :root {
       --bg: #0a0e17;
@@ -782,7 +782,7 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 18px;
       line-height: 1.88;
-      text-align: justify;
+      text-align: left;
     }
 
     .reader-article.dual-col {
@@ -816,6 +816,7 @@
       margin: 0 0 1em;
       padding: 2px 4px;
       border-radius: 6px;
+      text-align: left !important;
       break-inside: avoid;
       transition: background-color 0.2s ease;
     }
@@ -4773,7 +4774,7 @@
       object-position: center 22%;
       opacity: 0.56;
       filter: brightness(0.82) contrast(1.06);
-      transition: opacity 0.4s ease;
+      transition: opacity 0.45s ease, filter 0.45s ease;
       pointer-events: none;
     }
     .vn-bg-img.sketch-on {
@@ -4783,7 +4784,35 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, rgba(6, 10, 18, 0.18) 0%, rgba(6, 10, 18, 0.48) 52%, rgba(4, 7, 14, 0.94) 100%);
+      transition: opacity 0.4s ease;
       pointer-events: none;
+    }
+
+    /* KYUBI FINAL: Full-Image CG Showcase Mode for Opening / Ganti Lokasi / Ganti Gambar */
+    .vn-stage-wrap.vn-cg-mode .vn-bg-img {
+      object-fit: contain;
+      object-position: center center;
+      opacity: 1;
+      filter: none;
+      background: #070b14;
+    }
+    .vn-stage-wrap.vn-cg-mode .vn-bg-img.sketch-on {
+      filter: grayscale(1) contrast(1.12) brightness(1.02);
+    }
+    .vn-stage-wrap.vn-cg-mode .vn-bg-vignette {
+      background: linear-gradient(180deg, transparent 0%, transparent 62%, rgba(4, 7, 14, 0.88) 100%);
+    }
+    .vn-stage-wrap.vn-cg-mode .vn-dialog-box {
+      background: rgba(8, 12, 22, 0.80);
+      border-color: rgba(251, 191, 36, 0.72);
+      padding: 10px 14px 11px;
+    }
+    .vn-stage-wrap.vn-cg-mode .vn-text-body {
+      min-height: 0;
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #fef3c7;
     }
     .vn-dialog-box {
       position: relative;
@@ -4820,8 +4849,9 @@
       line-height: 1.65;
       color: #f8fafc;
       min-height: 58px;
-      max-height: 36vh;
-      overflow-y: auto;
+      max-height: none;
+      overflow-y: visible;
+      text-align: left;
     }
     .vn-hint-row {
       display: flex;
@@ -4941,7 +4971,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Naruto Reader Pro <span class="ver-tag">KYUBI 5.7.3</span></h1>
+          <h1>Naruto Reader Pro <span class="ver-tag">KYUBI FINAL</span></h1>
           <div class="credit-line">
             <span class="credit-badge">Made by Arshaka</span>
             <span class="tagline-text">12 Sketsa Sinematik, Mode Visual Novel, Buku Bingo &amp; Musik Shinobi</span>
@@ -5301,7 +5331,7 @@
 
 
     <footer>
-      <strong>Naruto Novel Reader Pro Kyubi 5.7.3</strong> &bull; Made by Arshaka &bull; Mode Visual Novel &amp; 12 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
+      <strong>Naruto Novel Reader Pro Kyubi Final</strong> &bull; Made by Arshaka &bull; Mode Visual Novel &amp; 12 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
     </footer>
   </div>
 
@@ -5837,7 +5867,7 @@
       font: 'serif',         // serif | sans | book | mono
       fontSizePx: 18,
       lineHeight: 1.85,
-      align: 'justify',
+      align: 'left',
       paraStyle: 'book',
       width: 720,
       columns: 1,
@@ -12657,6 +12687,7 @@ ${err.message}`, 'err');
     let vnSpeakers = [];
     let vnDecos = [];
     let vnCurrentIdx = 0;
+    let vnShowingOpeningCg = false;
 
     function toggleVisualNovelMode() {
       vnModeActive = !vnModeActive;
@@ -12678,6 +12709,8 @@ ${err.message}`, 'err');
         vnDecos = analyzeParchmentSepiaDecorations(vnParagraphs, item.aiMoodMap || null);
         const ratio = Math.min(1, Math.max(0, item.scrollRatio || 0));
         vnCurrentIdx = Math.min(Math.max(0, vnParagraphs.length - 1), Math.round(ratio * Math.max(0, vnParagraphs.length - 1)));
+        const hasOpImg = Boolean(getChapterIllusObj(item.id, 'opening'));
+        vnShowingOpeningCg = (vnCurrentIdx === 0 && hasOpImg && !(vnDecos[0] && vnDecos[0].illus));
         if (bookStage) bookStage.classList.add('hidden');
         if (scrollStage) scrollStage.classList.add('hidden');
         if (vnStage) vnStage.classList.remove('hidden');
@@ -12685,6 +12718,7 @@ ${err.message}`, 'err');
         startAmbientVisual();
         showToast('🎭 Mode Visual Novel aktif! Jurus & SFX siap meledak.');
       } else {
+        vnShowingOpeningCg = false;
         if (vnStage) vnStage.classList.add('hidden');
         renderActiveReadingStage(true);
       }
@@ -12711,6 +12745,10 @@ ${err.message}`, 'err');
         const op = getChapterIllusObj(item.id, 'opening');
         if (op && op.url) bgUrl = op.url;
       }
+
+      const isFullCgStep = Boolean(bgUrl && (vnShowingOpeningCg || deco.illus || deco.locBanner));
+      const vnStage = document.getElementById('vnStageWrap');
+      if (vnStage) vnStage.classList.toggle('vn-cg-mode', isFullCgStep);
 
       const bgImg = document.getElementById('vnBgImg');
       if (bgImg) {
@@ -12770,29 +12808,42 @@ ${err.message}`, 'err');
         }
       }
 
-      // 4. Speaker Pill
+      // 4. Speaker Pill (or CG Showcase Badge)
       const spEl = document.getElementById('vnSpeakerPill');
       if (spEl) {
-        const effectiveSp = (deco.jurus && deco.jurus.speakerPrefix) ? deco.jurus.speakerPrefix : sp;
-        if (effectiveSp && !deco.comicSfx) {
-          spEl.textContent = effectiveSp;
-          const cIdx = getCharacterColorIdx(effectiveSp);
-          const hex = (typeof CHAR_HEX_COLORS !== 'undefined' && CHAR_HEX_COLORS[cIdx]) ? CHAR_HEX_COLORS[cIdx] : '';
-          if (hex) spEl.style.setProperty('--vn-sp-col', hex);
-          else spEl.style.removeProperty('--vn-sp-col');
+        if (isFullCgStep) {
+          let cgBadge = '✦ ILUSTRASI ✦';
+          if (vnShowingOpeningCg || (deco.illus && deco.illus.slot === 'opening')) cgBadge = '✦ OPENING ✦';
+          else if (deco.illus && deco.illus.slot === 'ending') cgBadge = '✦ ENDING ✦';
+          else if (deco.illus) cgBadge = `✦ ILUSTRASI ${String(deco.illus.slot).toUpperCase()} ✦`;
+          else if (deco.locBanner) cgBadge = '⛩️ LOKASI BARU';
+          spEl.textContent = cgBadge;
+          spEl.style.removeProperty('--vn-sp-col');
           spEl.classList.remove('hidden');
         } else {
-          spEl.classList.add('hidden');
+          const effectiveSp = (deco.jurus && deco.jurus.speakerPrefix) ? deco.jurus.speakerPrefix : sp;
+          if (effectiveSp && !deco.comicSfx) {
+            spEl.textContent = effectiveSp;
+            const cIdx = getCharacterColorIdx(effectiveSp);
+            const hex = (typeof CHAR_HEX_COLORS !== 'undefined' && CHAR_HEX_COLORS[cIdx]) ? CHAR_HEX_COLORS[cIdx] : '';
+            if (hex) spEl.style.setProperty('--vn-sp-col', hex);
+            else spEl.style.removeProperty('--vn-sp-col');
+            spEl.classList.remove('hidden');
+          } else {
+            spEl.classList.add('hidden');
+          }
         }
       }
 
-      // 5. Dialog Box Body (Comic SFX inside bottom dialog box, Jurus desc, or normal text)
+      // 5. Dialog Box Body (CG Caption, Comic SFX, Jurus desc, or normal text)
       const txtEl = document.getElementById('vnTextBody');
       if (txtEl) {
         txtEl.style.fontFamily = FONT_FAMILIES[prefs.font] || FONT_FAMILIES.serif;
         txtEl.style.fontSize = `${Math.max(15, Math.min(24, prefs.fontSizePx || 18))}px`;
 
-        if (deco.comicSfx && prefs.fxComicSfx !== false) {
+        if (vnShowingOpeningCg) {
+          txtEl.textContent = `${item.episode} · ${item.bab} — ${item.title}`;
+        } else if (deco.comicSfx && prefs.fxComicSfx !== false) {
           if (dlgBox) dlgBox.classList.add('vn-is-sfx');
           txtEl.innerHTML = buildComicSfxHtml(rawP, vnCurrentIdx, item.id);
           const sfxEl = txtEl.querySelector('.fx-comic-sfx');
@@ -12802,9 +12853,9 @@ ${err.message}`, 'err');
         } else if (deco.jurus && prefs.fxJurusScroll !== false) {
           txtEl.textContent = deco.jurus.desc || cleanParaText(rawP);
         } else if (deco.illus) {
-          txtEl.textContent = deco.illus.caption
-            ? `🖼️ ${deco.illus.caption}`
-            : `🖼️ Ilustrasi ${deco.illus.slot.toUpperCase()} ditampilkan di latar belakang.`;
+          const obj = getChapterIllusObj(item.id, deco.illus.slot);
+          const cap = (deco.illus.caption || (obj && obj.caption) || '').trim();
+          txtEl.textContent = cap || `${item.episode} · ${item.bab} — ${item.title}`;
         } else {
           txtEl.textContent = cleanParaText(rawP);
         }
@@ -12833,6 +12884,13 @@ ${err.message}`, 'err');
 
     function vnAdvance(delta) {
       if (!vnModeActive) return;
+      if (vnShowingOpeningCg) {
+        if (delta > 0) {
+          vnShowingOpeningCg = false;
+          renderVnFrame();
+        }
+        return;
+      }
       const next = vnCurrentIdx + delta;
       if (next >= 0 && next < vnParagraphs.length) {
         vnCurrentIdx = next;
@@ -12957,6 +13015,7 @@ ${err.message}`, 'err');
         hideRSettings();
         hideREffects();
         document.getElementById('rBgmDrawer').classList.add('hidden');
+        requestImmersiveFullscreen();
       } else {
         exitImmersiveFullscreen();
       }
