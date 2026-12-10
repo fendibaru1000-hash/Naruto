@@ -1,7 +1,7 @@
 {
-  "name": "Naruto Novel Reader Pro Kyubi 5.7.2 — Made by Arshaka",
+  "name": "Naruto Novel Reader Pro Kyubi 5.7.3 — Made by Arshaka",
   "short_name": "Naruto Reader",
-  "description": "Naruto Novel Reader Pro Kyubi 5.7.2: Mode Visual Novel dengan Jurus Cut-In, Plakat Lokasi Tengah, Tombol X Kiri Atas, 12 Ilustrasi Sinematik & Buku Bingo Pro AI.",
+  "description": "Naruto Novel Reader Pro Kyubi 5.7.3: Upload 12 Ilustrasi langsung dari File ZIP (auto-urut Opening, 1-10, Ending), Mode Visual Novel & Buku Bingo Pro AI.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",

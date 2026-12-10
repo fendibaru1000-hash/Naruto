@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe0" />
-  <meta name="description" content="Naruto Novel Reader Pro Kyubi 5.7.2 — Made by Arshaka. 12 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
+  <meta name="description" content="Naruto Novel Reader Pro Kyubi 5.7.3 — Made by Arshaka. 12 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Naruto Novel Reader Pro Kyubi 5.7.2 — Made by Arshaka | 12 Ilustrasi Sinematik &amp; Tema Konoha</title>
+  <title>Naruto Novel Reader Pro Kyubi 5.7.3 — Made by Arshaka | 12 Ilustrasi Sinematik &amp; Tema Konoha</title>
   <style>
     :root {
       --bg: #0a0e17;
@@ -4941,7 +4941,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Naruto Reader Pro <span class="ver-tag">KYUBI 5.7.2</span></h1>
+          <h1>Naruto Reader Pro <span class="ver-tag">KYUBI 5.7.3</span></h1>
           <div class="credit-line">
             <span class="credit-badge">Made by Arshaka</span>
             <span class="tagline-text">12 Sketsa Sinematik, Mode Visual Novel, Buku Bingo &amp; Musik Shinobi</span>
@@ -5301,7 +5301,7 @@
 
 
     <footer>
-      <strong>Naruto Novel Reader Pro Kyubi 5.7.2</strong> &bull; Made by Arshaka &bull; Mode Visual Novel &amp; 12 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
+      <strong>Naruto Novel Reader Pro Kyubi 5.7.3</strong> &bull; Made by Arshaka &bull; Mode Visual Novel &amp; 12 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
     </footer>
   </div>
 
@@ -5751,8 +5751,8 @@
       <div class="modal-section" style="padding:11px 12px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <label class="bgm-file-label" style="padding:8px 13px; font-size:0.79rem;">
-            <span>&#10133; Upload Sekaligus (Opening, 1–10, Ending)</span>
-            <input type="file" accept="image/*" multiple onchange="if(this.files&&this.files.length){bulkUploadChapterIllus(this.files); this.value='';}" />
+            <span>&#10133; Upload Gambar / File ZIP (Opening, 1–10, Ending)</span>
+            <input type="file" accept="image/*,.zip,application/zip,application/x-zip-compressed" multiple onchange="if(this.files&&this.files.length){bulkUploadChapterIllus(this.files); this.value='';}" />
           </label>
           <button type="button" class="btn-mini purple" id="btnToggleSketchFilterModal" onclick="toggleIllusSketchFilter()">&#127912; Filter Sketsa H&amp;P: ON</button>
         </div>
@@ -8525,11 +8525,95 @@ ${err.message}`, 'err');
       showToast('Ilustrasi dihapus');
     }
 
+    // KYUBI 5.7.3: 100% Offline Pure-JS ZIP Image Extractor (STORE + DEFLATE)
+    async function extractImagesFromZipFile(zipFile) {
+      const buf = await zipFile.arrayBuffer();
+      const u8 = new Uint8Array(buf);
+      const dv = new DataView(buf);
+      const dec = new TextDecoder('utf-8');
+
+      // Find End of Central Directory (EOCD) signature 0x06054b50
+      let eocd = -1;
+      const minPos = Math.max(0, u8.length - 65557);
+      for (let i = u8.length - 22; i >= minPos; i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd < 0) throw new Error('Format file ZIP tidak valid');
+
+      const totalEntries = dv.getUint16(eocd + 10, true);
+      const cdOffset = dv.getUint32(eocd + 16, true);
+      const extracted = [];
+      let ptr = cdOffset;
+
+      for (let idx = 0; idx < totalEntries && ptr + 46 <= u8.length; idx++) {
+        if (dv.getUint32(ptr, true) !== 0x02014b50) break;
+        const method = dv.getUint16(ptr + 10, true);
+        const compSize = dv.getUint32(ptr + 20, true);
+        const nameLen = dv.getUint16(ptr + 28, true);
+        const extraLen = dv.getUint16(ptr + 30, true);
+        const commentLen = dv.getUint16(ptr + 32, true);
+        const localOff = dv.getUint32(ptr + 42, true);
+
+        const fullName = dec.decode(u8.subarray(ptr + 46, ptr + 46 + nameLen));
+        ptr += 46 + nameLen + extraLen + commentLen;
+
+        if (!fullName || fullName.endsWith('/') || fullName.includes('__MACOSX/')) continue;
+        const baseName = fullName.split('/').pop();
+        if (!baseName || baseName.startsWith('.')) continue;
+
+        const extM = baseName.toLowerCase().match(/\.(png|jpe?g|webp|gif|bmp|avif)$/);
+        if (!extM) continue;
+
+        if (localOff + 30 > u8.length || dv.getUint32(localOff, true) !== 0x04034b50) continue;
+        const lNameLen = dv.getUint16(localOff + 26, true);
+        const lExtraLen = dv.getUint16(localOff + 28, true);
+        const dataStart = localOff + 30 + lNameLen + lExtraLen;
+        if (dataStart + compSize > u8.length) continue;
+
+        const compSlice = u8.subarray(dataStart, dataStart + compSize);
+        let rawBytes = null;
+        if (method === 0) {
+          rawBytes = compSlice;
+        } else if (method === 8) {
+          if (typeof DecompressionStream === 'undefined') {
+            throw new Error('Browser tidak mendukung ekstraksi ZIP terkompresi');
+          }
+          const ds = new DecompressionStream('deflate-raw');
+          const outBuf = await new Response(new Blob([compSlice]).stream().pipeThrough(ds)).arrayBuffer();
+          rawBytes = new Uint8Array(outBuf);
+        } else {
+          continue;
+        }
+
+        const ext = extM[1];
+        const mime = (ext === 'jpg' || ext === 'jpeg') ? 'image/jpeg' : `image/${ext}`;
+        extracted.push(new File([rawBytes], baseName, { type: mime }));
+      }
+      return extracted;
+    }
+
     async function bulkUploadChapterIllus(fileList) {
       const epId = activeIllusModalEpId;
       if (!epId) return;
-      const files = Array.from(fileList || []).filter(f => f && f.type.startsWith('image/'));
-      if (!files.length) { showToast('Pilih file gambar (JPG / PNG / WebP)', true); return; }
+      const rawList = Array.from(fileList || []).filter(Boolean);
+      const files = [];
+
+      for (const f of rawList) {
+        const isZip = f.name.toLowerCase().endsWith('.zip') || /zip/i.test(f.type || '');
+        if (isZip) {
+          try {
+            showToast('📦 Membuka file ZIP ilustrasi...');
+            const imgs = await extractImagesFromZipFile(f);
+            files.push(...imgs);
+          } catch (err) {
+            showToast('Gagal membuka ZIP: ' + err.message, true);
+          }
+        } else if ((f.type && f.type.startsWith('image/')) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name)) {
+          files.push(f);
+        }
+      }
+
+      if (!files.length) { showToast('Pilih file gambar atau file .ZIP berisi ilustrasi', true); return; }
 
       const assigned = {};
       const unassigned = [];
@@ -8540,7 +8624,7 @@ ${err.message}`, 'err');
         } else if (/(ending|outro|akhir|penutup)/.test(low) && !assigned.ending) {
           assigned.ending = f;
         } else {
-          const mNum = low.match(/(?:^|[^0-9])(10|[1-9])(?:[^0-9]|$)/);
+          const mNum = low.match(/(?:^|[^0-9])0?(10|[1-9])(?:[^0-9]|$)/);
           if (mNum && !assigned[mNum[1]]) assigned[mNum[1]] = f;
           else unassigned.push(f);
         }
