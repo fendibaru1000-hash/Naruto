@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe0" />
-  <meta name="description" content="Naruto Novel Reader Pro Kyubi Final — Made by Arshaka. 12 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
+  <meta name="description" content="Naruto Novel Reader Pro Kyubi Final Rev 1 — Made by Arshaka. 10 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Naruto Novel Reader Pro Kyubi Final — Made by Arshaka | 12 Ilustrasi Sinematik &amp; Tema Konoha</title>
+  <title>Naruto Novel Reader Pro Kyubi Final Rev 1 — Made by Arshaka | 10 Ilustrasi Sinematik &amp; Tema Konoha</title>
   <style>
     :root {
       --bg: #0a0e17;
@@ -4971,10 +4971,10 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Naruto Reader Pro <span class="ver-tag">KYUBI FINAL</span></h1>
+          <h1>Naruto Reader Pro <span class="ver-tag">KYUBI FINAL REV 1</span></h1>
           <div class="credit-line">
             <span class="credit-badge">Made by Arshaka</span>
-            <span class="tagline-text">12 Sketsa Sinematik, Mode Visual Novel, Buku Bingo &amp; Musik Shinobi</span>
+            <span class="tagline-text">10 Sketsa Sinematik, Mode Visual Novel, Buku Bingo &amp; Musik Shinobi</span>
           </div>
         </div>
       </div>
@@ -5331,7 +5331,7 @@
 
 
     <footer>
-      <strong>Naruto Novel Reader Pro Kyubi Final</strong> &bull; Made by Arshaka &bull; Mode Visual Novel &amp; 12 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
+      <strong>Naruto Novel Reader Pro Kyubi Final Rev 1</strong> &bull; Made by Arshaka &bull; Mode Visual Novel &amp; 10 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
     </footer>
   </div>
 
@@ -5772,7 +5772,7 @@
     <div class="studio-modal-box" style="max-width:740px;">
       <div class="card-head" style="margin-bottom:10px;">
         <div>
-          <div class="card-title" style="font-size:1rem;">&#128444; Pengaturan 12 Ilustrasi Bab</div>
+          <div class="card-title" style="font-size:1rem;">&#128444; Pengaturan 10 Ilustrasi Bab (1–10)</div>
           <div id="illusModalSub" style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Episode · Bab — Judul</div>
         </div>
         <button type="button" class="btn-mini danger" onclick="closeIllusModal()">&#10005; Tutup</button>
@@ -5781,13 +5781,13 @@
       <div class="modal-section" style="padding:11px 12px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <label class="bgm-file-label" style="padding:8px 13px; font-size:0.79rem;">
-            <span>&#10133; Upload Gambar / File ZIP (Opening, 1–10, Ending)</span>
+            <span>&#10133; Upload Gambar / File ZIP (Ilustrasi 1–10)</span>
             <input type="file" accept="image/*,.zip,application/zip,application/x-zip-compressed" multiple onchange="if(this.files&&this.files.length){bulkUploadChapterIllus(this.files); this.value='';}" />
           </label>
           <button type="button" class="btn-mini purple" id="btnToggleSketchFilterModal" onclick="toggleIllusSketchFilter()">&#127912; Filter Sketsa H&amp;P: ON</button>
         </div>
         <div style="font-size:0.72rem; color:var(--text-muted); margin-top:7px; line-height:1.45;">
-          Nama file mengandung <code>opening</code>/<code>cover</code> otomatis ke <strong>Opening</strong>, angka <code>1–10</code> ke <strong>Ilustrasi 1–10</strong>, dan <code>ending</code>/<code>outro</code> ke <strong>Ending</strong>. Caption Opening &amp; Ending dibaca 100% dari teks bab (<code>[Ilustrasi Opening: ...]</code> / <code>[Ilustrasi Ending: ...]</code>).
+          Upload 10 gambar sekaligus atau file <strong>.ZIP</strong>! Nama file mengandung angka <code>1–10</code> otomatis masuk ke slot <strong>Ilustrasi 1–10</strong>. Caption dibaca otomatis dari teks bab (<code>[Ilustrasi 1: ...]</code> s/d <code>[Ilustrasi 10: ...]</code>) atau bisa diedit manual di tiap slot.
         </div>
       </div>
 
@@ -8383,18 +8383,16 @@ ${err.message}`, 'err');
     // KYUBI 5.0: 6-SLOT CINEMATIC ILLUSTRATION ENGINE (INDEXEDDB)
     // =========================================================
     const ILLUS_SLOTS = [
-      { id: 'opening', roman: 'OPENING', icon: '🌅', label: 'Opening (Halaman 1)', isSpecial: true },
-      { id: '1',       roman: 'I',       icon: '🖼️', label: 'Ilustrasi 1',         isSpecial: false },
-      { id: '2',       roman: 'II',      icon: '🖼️', label: 'Ilustrasi 2',         isSpecial: false },
-      { id: '3',       roman: 'III',     icon: '🖼️', label: 'Ilustrasi 3',         isSpecial: false },
-      { id: '4',       roman: 'IV',      icon: '🖼️', label: 'Ilustrasi 4',         isSpecial: false },
-      { id: '5',       roman: 'V',       icon: '🖼️', label: 'Ilustrasi 5',         isSpecial: false },
-      { id: '6',       roman: 'VI',      icon: '🖼️', label: 'Ilustrasi 6',         isSpecial: false },
-      { id: '7',       roman: 'VII',     icon: '🖼️', label: 'Ilustrasi 7',         isSpecial: false },
-      { id: '8',       roman: 'VIII',    icon: '🖼️', label: 'Ilustrasi 8',         isSpecial: false },
-      { id: '9',       roman: 'IX',      icon: '🖼️', label: 'Ilustrasi 9',         isSpecial: false },
-      { id: '10',      roman: 'X',       icon: '🖼️', label: 'Ilustrasi 10',        isSpecial: false },
-      { id: 'ending',  roman: 'ENDING',  icon: '🌙', label: 'Ending (Penutup Bab)', isSpecial: true }
+      { id: '1',  roman: 'I',    icon: '🖼️', label: 'Ilustrasi 1',  isSpecial: false },
+      { id: '2',  roman: 'II',   icon: '🖼️', label: 'Ilustrasi 2',  isSpecial: false },
+      { id: '3',  roman: 'III',  icon: '🖼️', label: 'Ilustrasi 3',  isSpecial: false },
+      { id: '4',  roman: 'IV',   icon: '🖼️', label: 'Ilustrasi 4',  isSpecial: false },
+      { id: '5',  roman: 'V',    icon: '🖼️', label: 'Ilustrasi 5',  isSpecial: false },
+      { id: '6',  roman: 'VI',   icon: '🖼️', label: 'Ilustrasi 6',  isSpecial: false },
+      { id: '7',  roman: 'VII',  icon: '🖼️', label: 'Ilustrasi 7',  isSpecial: false },
+      { id: '8',  roman: 'VIII', icon: '🖼️', label: 'Ilustrasi 8',  isSpecial: false },
+      { id: '9',  roman: 'IX',   icon: '🖼️', label: 'Ilustrasi 9',  isSpecial: false },
+      { id: '10', roman: 'X',    icon: '🖼️', label: 'Ilustrasi 10', isSpecial: false }
     ];
 
     const chapterIllusMap = {}; // epId -> { opening?: { name, sizeKB, caption, url }, '1'?: ..., ending?: ... }
@@ -8645,21 +8643,16 @@ ${err.message}`, 'err');
 
       if (!files.length) { showToast('Pilih file gambar atau file .ZIP berisi ilustrasi', true); return; }
 
+      files.sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true }));
       const assigned = {};
       const unassigned = [];
       for (const f of files) {
         const low = f.name.toLowerCase();
-        if (/(opening|cover|sampul|awal)/.test(low) && !assigned.opening) {
-          assigned.opening = f;
-        } else if (/(ending|outro|akhir|penutup)/.test(low) && !assigned.ending) {
-          assigned.ending = f;
-        } else {
-          const mNum = low.match(/(?:^|[^0-9])0?(10|[1-9])(?:[^0-9]|$)/);
-          if (mNum && !assigned[mNum[1]]) assigned[mNum[1]] = f;
-          else unassigned.push(f);
-        }
+        const mNum = low.match(/(?:^|[^0-9])0?(10|[1-9])(?:[^0-9]|$)/);
+        if (mNum && !assigned[mNum[1]]) assigned[mNum[1]] = f;
+        else unassigned.push(f);
       }
-      const order = ['opening', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'ending'];
+      const order = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
       for (const f of unassigned) {
         const freeSlot = order.find(s => !assigned[s] && !getChapterIllusObj(epId, s)) || order.find(s => !assigned[s]);
         if (freeSlot) assigned[freeSlot] = f;
@@ -8814,20 +8807,14 @@ ${err.message}`, 'err');
       showToast(`🖼️ Penanda [Ilustrasi ${nextSlot}] disisipkan!`);
     }
 
-    // Trigger Parser for Opening, Ilustrasi 1-4, Ending (supports long cinematic captions up to 600 chars!)
-    const ILLUS_OPENING_RX = /^(?:[\[\【]\s*)?(?:ilustrasi\s+opening|opening)(?:\s*[:\-—–]\s*([^\]\】]{1,600}))?(?:\s*[\]\】])?$/i;
-    const ILLUS_ENDING_RX  = /^(?:[\[\【]\s*)?(?:ilustrasi\s+ending|ending)(?:\s*[:\-—–]\s*([^\]\】]{1,600}))?(?:\s*[\]\】])?$/i;
-    const ILLUS_NUM_RX     = /^(?:[\[\【]\s*)?ilustrasi\s*(10|[1-9])(?:\s*[:\-—–]\s*([^\]\】]{1,600}))?(?:\s*[\]\】])?$/i;
+    // Trigger Parser for Ilustrasi 1-10 only (supports long cinematic captions up to 600 chars!)
+    const ILLUS_NUM_RX = /^(?:[\[\【]\s*)?ilustrasi\s*(10|[1-9])(?:\s*[:\-—–]\s*([^\]\】]{1,600}))?(?:\s*[\]\】])?$/i;
 
     function parseIllusParagraph(rawPara) {
       const s = cleanParaText(rawPara);
       if (!s || s.length > 640 || /^[“"‘«「『]/.test(s)) return null;
-      let m = s.match(ILLUS_NUM_RX);
+      const m = s.match(ILLUS_NUM_RX);
       if (m) return { slot: m[1], caption: String(m[2] || '').trim() };
-      m = s.match(ILLUS_OPENING_RX);
-      if (m) return { slot: 'opening', caption: String(m[1] || '').trim() };
-      m = s.match(ILLUS_ENDING_RX);
-      if (m) return { slot: 'ending', caption: String(m[1] || '').trim() };
       return null;
     }
 
@@ -12622,7 +12609,7 @@ ${err.message}`, 'err');
               <div class="btn-group">
                 <button type="button" class="btn-mini gold" onclick="openReader('${item.id}', true)" title="Mulai baca dari awal (Halaman 1)">&#128214; Baca</button>
                 <button type="button" class="btn-mini gold-solid" onclick="openReader('${item.id}', false)" title="Lanjutkan dari posisi terakhir dibaca">&#9654; Lanjutkan${pct > 0 ? ' (' + pct + '%)' : ''}</button>
-                <button type="button" class="btn-mini gold" onclick="openIllusModal('${item.id}')" title="Kelola 12 Ilustrasi Bab (Opening, 1–10, Ending)">&#128444; Ilustrasi (${getChapterIllusCount(item.id)}/12)</button>
+                <button type="button" class="btn-mini gold" onclick="openIllusModal('${item.id}')" title="Kelola 10 Ilustrasi Bab (Ilustrasi 1–10)">&#128444; Ilustrasi (${getChapterIllusCount(item.id)}/10)</button>
                 ${hasRecap ? `<button type="button" class="btn-mini purple" onclick="toggleEpisodeRecap('${item.id}')">&#128203; Recap</button>` : ''}
                 <button type="button" class="btn-mini emerald" onclick="scanEpisodeById('${item.id}')" title="Analisis Mood Musik &amp; Recap dengan Gemini AI">&#129302; AI</button>
                 <button type="button" class="btn-mini info" onclick="editEpisodeItem('${item.id}')">Edit</button>
@@ -12709,8 +12696,8 @@ ${err.message}`, 'err');
         vnDecos = analyzeParchmentSepiaDecorations(vnParagraphs, item.aiMoodMap || null);
         const ratio = Math.min(1, Math.max(0, item.scrollRatio || 0));
         vnCurrentIdx = Math.min(Math.max(0, vnParagraphs.length - 1), Math.round(ratio * Math.max(0, vnParagraphs.length - 1)));
-        const hasOpImg = Boolean(getChapterIllusObj(item.id, 'opening'));
-        vnShowingOpeningCg = (vnCurrentIdx === 0 && hasOpImg && !(vnDecos[0] && vnDecos[0].illus));
+        const hasFirstImg = Boolean(getChapterIllusObj(item.id, '1'));
+        vnShowingOpeningCg = (vnCurrentIdx === 0 && hasFirstImg && !(vnDecos[0] && vnDecos[0].illus));
         if (bookStage) bookStage.classList.add('hidden');
         if (scrollStage) scrollStage.classList.add('hidden');
         if (vnStage) vnStage.classList.remove('hidden');
@@ -12742,8 +12729,8 @@ ${err.message}`, 'err');
         }
       }
       if (!bgUrl) {
-        const op = getChapterIllusObj(item.id, 'opening');
-        if (op && op.url) bgUrl = op.url;
+        const firstImg = getChapterIllusObj(item.id, '1');
+        if (firstImg && firstImg.url) bgUrl = firstImg.url;
       }
 
       const isFullCgStep = Boolean(bgUrl && (vnShowingOpeningCg || deco.illus || deco.locBanner));
@@ -12813,8 +12800,7 @@ ${err.message}`, 'err');
       if (spEl) {
         if (isFullCgStep) {
           let cgBadge = '✦ ILUSTRASI ✦';
-          if (vnShowingOpeningCg || (deco.illus && deco.illus.slot === 'opening')) cgBadge = '✦ OPENING ✦';
-          else if (deco.illus && deco.illus.slot === 'ending') cgBadge = '✦ ENDING ✦';
+          if (vnShowingOpeningCg) cgBadge = '✦ ILUSTRASI 1 ✦';
           else if (deco.illus) cgBadge = `✦ ILUSTRASI ${String(deco.illus.slot).toUpperCase()} ✦`;
           else if (deco.locBanner) cgBadge = '⛩️ LOKASI BARU';
           spEl.textContent = cgBadge;
@@ -13251,23 +13237,8 @@ ${err.message}`, 'err');
       const decos = analyzeParchmentSepiaDecorations(paras, item.aiMoodMap);
       const altCounter = { n: 0 };
 
-      const explicitOpeningIdx = decos.findIndex(d => d && d.illus && d.illus.slot === 'opening');
-      const hasExplicitOpening = explicitOpeningIdx >= 0;
-      const hasExplicitEnding = decos.some(d => d && d.illus && d.illus.slot === 'ending');
-      let openingTopHtml = '';
-      let skipOpeningIdx = -1;
-      if (hasExplicitOpening && explicitOpeningIdx <= 2) {
-        openingTopHtml = buildIllusCardHtml(decos[explicitOpeningIdx].illus, item.id, item, explicitOpeningIdx, false);
-        skipOpeningIdx = explicitOpeningIdx;
-      } else if (!hasExplicitOpening && getChapterIllusObj(item.id, 'opening')) {
-        openingTopHtml = buildIllusCardHtml({ slot: 'opening', caption: '' }, item.id, item, -1, false);
-      }
-      const endingBottomHtml = (!hasExplicitEnding && getChapterIllusObj(item.id, 'ending'))
-        ? buildIllusCardHtml({ slot: 'ending', caption: '' }, item.id, item, -1, false)
-        : '';
-
-      const bodyHtml = paras.map((p, i) => i === skipOpeningIdx ? '' : buildStyledParagraphHtml(p, i, prefs.readMode, altCounter, speakers[i], decos[i], item.id)).join('');
-      art.innerHTML = `${openingTopHtml}${titleFrameHtml}${bodyHtml}${endingBottomHtml}`;
+      const bodyHtml = paras.map((p, i) => buildStyledParagraphHtml(p, i, prefs.readMode, altCounter, speakers[i], decos[i], item.id)).join('');
+      art.innerHTML = `${titleFrameHtml}${bodyHtml}`;
 
       document.getElementById('rBottomCounter').textContent = `Bab ${idx + 1} / ${episodeList.length}`;
       document.getElementById('btnRPrev').innerHTML = '&#8592; Bab Sebelumnya';
@@ -13365,16 +13336,7 @@ ${err.message}`, 'err');
       // Beta 2.3 Fix Tata Letak Halaman 1:
       // Jika ada Opening (eksplisit di baris 1 atau otomatis karena gambar Opening terunggah),
       // Opening tampil di Halaman 1 penuh, dan Judul Bab menempel rapi di Halaman 2 bersama paragraf pertama!
-      const explicitOpeningIdx = decos.findIndex(d => d && d.illus && d.illus.slot === 'opening');
-      const hasExplicitOpening = explicitOpeningIdx >= 0;
-      const hasExplicitEnding = decos.some(d => d && d.illus && d.illus.slot === 'ending');
-      let skipOpeningIdx = -1;
-      if (hasExplicitOpening && explicitOpeningIdx <= 2) {
-        pages.push(buildIllusCardHtml(decos[explicitOpeningIdx].illus, item.id, item, explicitOpeningIdx, true));
-        skipOpeningIdx = explicitOpeningIdx;
-      } else if (!hasExplicitOpening && getChapterIllusObj(item.id, 'opening')) {
-        pages.push(buildIllusCardHtml({ slot: 'opening', caption: '' }, item.id, item, -1, true));
-      }
+      const skipOpeningIdx = -1;
 
       let curHtml = headerHtml;
       meas.innerHTML = curHtml;
@@ -13503,9 +13465,7 @@ ${err.message}`, 'err');
 
       paras.forEach((p, i) => { if (i !== skipOpeningIdx) appendParagraphWithSplit(p, i); });
       if (curHtml.trim()) pages.push(curHtml);
-      if (!hasExplicitEnding && getChapterIllusObj(item.id, 'ending')) {
-        pages.push(buildIllusCardHtml({ slot: 'ending', caption: '' }, item.id, item, -1, true));
-      }
+
       if (!pages.length) pages.push(headerHtml + '<p style="opacity:0.6;">Halaman kosong.</p>');
 
       bookPages = pages;
