@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe0" />
-  <meta name="description" content="Naruto Novel Reader Pro Kyubi Final Rev 1 — Made by Arshaka. 10 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
+  <meta name="description" content="Naruto Novel Reader Pro Kurama 1.0 — Made by Arshaka. Cinematic Landscape, 10 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Naruto Novel Reader Pro Kyubi Final Rev 1 — Made by Arshaka | 10 Ilustrasi Sinematik &amp; Tema Konoha</title>
+  <title>Naruto Novel Reader Pro Kurama 1.0 — Made by Arshaka | Cinematic Landscape &amp; 10 Ilustrasi</title>
   <style>
     :root {
       --bg: #0a0e17;
@@ -1191,7 +1191,119 @@
     .tap-hint-pill { transition: opacity 0.4s ease; }
     .tap-hint-pill.faded,
     .reader-overlay.zen-hide .tap-hint-pill { opacity: 0 !important; pointer-events: none; }
-    .reader-overlay.zen-hide .book-page-footer { right: 64px; }
+    .book-page-footer {
+      left: 16px;
+      right: 10px;
+      bottom: 7px;
+      justify-content: flex-end;
+    }
+    #bookFootTitleL,
+    #bookFootTitleR {
+      display: none !important;
+    }
+    .reader-overlay.zen-hide .book-page-footer {
+      right: 10px;
+      bottom: 7px;
+      z-index: 8;
+    }
+
+    /* KURAMA 1.0: CINEMATIC LANDSCAPE (BACA V2) FULL-IMAGE ILLUSTRATION & BOTTOM CAPTION */
+    .reader-overlay.kurama-v2 .book-stage-wrap {
+      padding: 0 !important;
+      background: #060910;
+    }
+    .reader-overlay.kurama-v2 .book-shell {
+      max-width: 100% !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .reader-overlay.kurama-v2 .book-paper {
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .reader-overlay.kurama-v2 .book-paper.has-corner-curl::before {
+      display: none;
+    }
+    .reader-overlay.kurama-v2 .book-page-pane:has(.splash-illus) {
+      padding: 0 !important;
+    }
+    .reader-overlay.kurama-v2 .book-splash-page.splash-illus {
+      padding: 0 !important;
+      border-radius: 0 !important;
+      background: #05080f;
+    }
+    .reader-overlay.kurama-v2 .book-splash-page.splash-illus .illus-frame {
+      padding: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      position: relative;
+      background: #05080f;
+    }
+    .reader-overlay.kurama-v2 .book-splash-page.splash-illus .illus-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      margin: 0;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(6, 10, 18, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      color: #fcd34d;
+      font-size: 0.62rem;
+      backdrop-filter: blur(4px);
+    }
+    .reader-overlay.kurama-v2 .book-splash-page.splash-illus .illus-img-matte,
+    .reader-overlay.kurama-v2.theme-dark .book-splash-page.splash-illus .illus-img-matte.sketch-on,
+    .reader-overlay.kurama-v2.theme-amoled .book-splash-page.splash-illus .illus-img-matte.sketch-on,
+    .reader-overlay.kurama-v2.theme-slate .book-splash-page.splash-illus .illus-img-matte.sketch-on {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      max-height: none !important;
+      padding: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      background: #05080f !important;
+      box-shadow: none !important;
+    }
+    .reader-overlay.kurama-v2 .book-splash-page.splash-illus .illus-img-clickable {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: cover !important;
+      border-radius: 0 !important;
+      mix-blend-mode: normal !important;
+    }
+    .reader-overlay.kurama-v2 .book-splash-page.splash-illus .illus-mid-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      margin: 0 !important;
+      max-width: 100% !important;
+      padding: 20px 68px 10px 20px;
+      background: linear-gradient(180deg, transparent 0%, rgba(5, 8, 15, 0.76) 38%, rgba(5, 8, 15, 0.94) 100%);
+      color: #f8fafc !important;
+      font-size: 0.84rem;
+      line-height: 1.42;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+    .reader-overlay.kurama-v2 .book-page-footer {
+      color: rgba(248, 250, 252, 0.88);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      right: 10px;
+      bottom: 7px;
+      z-index: 9;
+    }
     .r-icon-fab {
       width: 38px;
       height: 38px;
@@ -1974,12 +2086,13 @@
     /* ===================================================== */
     .r-corner-fab-group {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       z-index: 9025;
       display: none;
+      flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .reader-overlay.zen-hide .r-corner-fab-group { display: inline-flex; }
     .r-corner-fab-group .r-corner-fab {
@@ -4971,10 +5084,10 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Naruto Reader Pro <span class="ver-tag">KYUBI FINAL REV 1</span></h1>
+          <h1>Naruto Reader Pro <span class="ver-tag">KURAMA 1.0</span></h1>
           <div class="credit-line">
             <span class="credit-badge">Made by Arshaka</span>
-            <span class="tagline-text">10 Sketsa Sinematik, Mode Visual Novel, Buku Bingo &amp; Musik Shinobi</span>
+            <span class="tagline-text">Cinematic Landscape (Baca V2), 10 Ilustrasi Sinematik &amp; Musik Shinobi</span>
           </div>
         </div>
       </div>
@@ -5331,7 +5444,7 @@
 
 
     <footer>
-      <strong>Naruto Novel Reader Pro Kyubi Final Rev 1</strong> &bull; Made by Arshaka &bull; Mode Visual Novel &amp; 10 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
+      <strong>Naruto Novel Reader Pro Kurama 1.0</strong> &bull; Made by Arshaka &bull; Cinematic Landscape (Baca V2) &amp; 10 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
     </footer>
   </div>
 
@@ -5744,8 +5857,8 @@
     </div>
 
     <div class="r-corner-fab-group">
-      <button type="button" class="r-corner-fab r-icon-fab" onclick="toggleREffects()" title="Efek Khusus" aria-label="Efek Khusus">&#10024;</button>
       <button type="button" class="r-corner-fab r-icon-fab" onclick="toggleRSettings()" title="Tampilan" aria-label="Tampilan">&#9881;</button>
+      <button type="button" class="r-corner-fab r-icon-fab" onclick="toggleREffects()" title="Efek Khusus" aria-label="Efek Khusus">&#10024;</button>
     </div>
     <button type="button" class="r-zen-fab r-icon-fab" onclick="toggleRZen()" title="Keluar Layar Penuh" aria-label="Keluar Layar Penuh">&#10005;</button>
   </div>
@@ -12608,6 +12721,7 @@ ${err.message}`, 'err');
               </div>
               <div class="btn-group">
                 <button type="button" class="btn-mini gold" onclick="openReader('${item.id}', true)" title="Mulai baca dari awal (Halaman 1)">&#128214; Baca</button>
+                <button type="button" class="btn-mini info" onclick="openReaderV2('${item.id}', false)" title="Mode Cinematic Landscape (Kurama 1.0)">&#127916; Baca V2</button>
                 <button type="button" class="btn-mini gold-solid" onclick="openReader('${item.id}', false)" title="Lanjutkan dari posisi terakhir dibaca">&#9654; Lanjutkan${pct > 0 ? ' (' + pct + '%)' : ''}</button>
                 <button type="button" class="btn-mini gold" onclick="openIllusModal('${item.id}')" title="Kelola 10 Ilustrasi Bab (Ilustrasi 1–10)">&#128444; Ilustrasi (${getChapterIllusCount(item.id)}/10)</button>
                 ${hasRecap ? `<button type="button" class="btn-mini purple" onclick="toggleEpisodeRecap('${item.id}')">&#128203; Recap</button>` : ''}
@@ -12886,6 +13000,19 @@ ${err.message}`, 'err');
       }
     }
 
+    async function openReaderV2(id, fromStart = false) {
+      openReader(id, fromStart);
+      const overlay = document.getElementById('readerOverlay');
+      if (!overlay) return;
+      overlay.classList.add('kurama-v2', 'zen-hide');
+      if (!isLandscapeActive) {
+        await toggleLandscapeMode();
+      } else {
+        if (isPaginatedMode()) scheduleRepaginate();
+      }
+      showToast('🎬 Kurama 1.0 — Cinematic Landscape aktif!');
+    }
+
     function openReader(id, fromStart = false) {
       const item = episodeList.find(x => x.id === id);
       if (!item) return;
@@ -12895,7 +13022,7 @@ ${err.message}`, 'err');
       }
 
       const overlay = document.getElementById('readerOverlay');
-      overlay.classList.remove('hidden', 'zen-hide');
+      overlay.classList.remove('hidden', 'zen-hide', 'kurama-v2');
       // Pop-up pojok kanan default tersembunyi agar layar baca langsung lega & rapi!
       triggeredJurusSet.clear();
       triggeredSfxSet.clear();
