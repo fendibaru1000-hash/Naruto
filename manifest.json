@@ -1,7 +1,7 @@
 {
-  "name": "Naruto Novel Reader Pro Kurama 1.0 — Made by Arshaka",
+  "name": "Naruto Novel Reader Pro Kurama 2.0 — Made by Arshaka",
   "short_name": "Naruto Reader",
-  "description": "Naruto Novel Reader Pro Kurama 1.0: Cinematic Landscape (Baca V2), 10 Ilustrasi Full-Screen + Upload ZIP, Mode Visual Novel, Buku Bingo AI & Musik Shinobi.",
+  "description": "Naruto Novel Reader Pro Kurama 2.0: Langsung Baca di Menu Tempel, List Episode Simpel + Pop-up Baca, Cinematic Landscape (Baca V2), 10 Ilustrasi & Musik Shinobi.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",

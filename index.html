@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe0" />
-  <meta name="description" content="Naruto Novel Reader Pro Kurama 1.0 — Made by Arshaka. Cinematic Landscape, 10 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
+  <meta name="description" content="Naruto Novel Reader Pro Kurama 2.0 — Made by Arshaka. Langsung Baca di Tempel, List Episode Simpel & Cinematic Landscape, 10 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Naruto Novel Reader Pro Kurama 1.0 — Made by Arshaka | Cinematic Landscape &amp; 10 Ilustrasi</title>
+  <title>Naruto Novel Reader Pro Kurama 2.0 — Made by Arshaka | List Episode &amp; Cinematic Landscape</title>
   <style>
     :root {
       --bg: #0a0e17;
@@ -496,6 +496,61 @@
     .chap-badges-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
     .chap-item-title { font-size: 0.96rem; font-weight: 800; color: #ffffff; line-height: 1.3; }
     .chap-item-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    /* KURAMA 2.0: SIMPLE LIST EPISODE ROW + POPUP */
+    .chap-simple-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chap-simple-row:hover {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.07);
+      transform: translateY(-1px);
+    }
+    .chap-simple-row:active { transform: scale(0.985); }
+    .chap-simple-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .chap-simple-title {
+      font-size: 0.90rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chap-simple-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .chap-simple-arrow {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+    body.app-theme-konoha .chap-simple-row {
+      background: #fffdf7;
+      border-color: rgba(180, 83, 9, 0.22);
+    }
+    body.app-theme-konoha .chap-simple-row:hover {
+      border-color: #ea580c;
+      background: #fff8ea;
+    }
+    body.app-theme-konoha .chap-simple-title { color: #271a0e; }
     .empty-library { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 0.86rem; }
 
     /* ===================================================== */
@@ -5084,10 +5139,10 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Naruto Reader Pro <span class="ver-tag">KURAMA 1.0</span></h1>
+          <h1>Naruto Reader Pro <span class="ver-tag">KURAMA 2.0</span></h1>
           <div class="credit-line">
             <span class="credit-badge">Made by Arshaka</span>
-            <span class="tagline-text">Cinematic Landscape (Baca V2), 10 Ilustrasi Sinematik &amp; Musik Shinobi</span>
+            <span class="tagline-text">Langsung Baca, List Episode Simpel &amp; Cinematic Landscape (Baca V2)</span>
           </div>
         </div>
       </div>
@@ -5118,7 +5173,7 @@
         <span>&#127911; Musik</span>
       </button>
       <button type="button" class="nav-btn" id="nav-library" onclick="switchMenu('library')">
-        <span>&#128218; Baca (<span id="navEpCount">0</span>)</span>
+        <span>&#128218; List Episode (<span id="navEpCount">0</span>)</span>
       </button>
     </nav>
 
@@ -5189,6 +5244,17 @@
             <span>&#10003; Tambahkan ke Daftar Episode</span>
           </button>
         </div>
+      </div>
+
+      <!-- KURAMA 2.0: LANGSUNG BACA (KHUSUS EPISODE TERBARU) -->
+      <div class="card hidden" id="pasteLatestCard">
+        <div class="card-head">
+          <div class="card-title">
+            <span>&#128214; Langsung Baca (Episode Terbaru)</span>
+          </div>
+          <span class="pill ok">Terbaru</span>
+        </div>
+        <div id="pasteLatestContainer"></div>
       </div>
     </section>
 
@@ -5400,7 +5466,7 @@
       <div class="card">
         <div class="card-head">
           <div class="card-title">
-            <span>&#128218; Menu Baca — Daftar Episode &amp; Bab</span>
+            <span>&#128218; List Episode</span>
           </div>
           <div class="btn-group">
             <span class="pill warn" id="libraryStatsPill">0 bab</span>
@@ -5418,7 +5484,7 @@
         </div>
 
         <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:12px;">
-          Klik salah satu <strong>Episode / Bab</strong> untuk masuk ke <strong>Mode Baca</strong> (Balik Buku 3D, Brankas OST Auto-AI, Warna Dialog per Karakter &amp; Landscape).
+          Pilih urutan <strong>Episode &amp; Bab</strong> di bawah — ketuk bab untuk membuka <strong>pop-up menu baca</strong> lengkap (Baca, Baca V2 Landscape, Lanjutkan, Ilustrasi, Recap &amp; AI).
         </div>
 
         <div id="libraryListContainer"></div>
@@ -5444,7 +5510,7 @@
 
 
     <footer>
-      <strong>Naruto Novel Reader Pro Kurama 1.0</strong> &bull; Made by Arshaka &bull; Cinematic Landscape (Baca V2) &amp; 10 Ilustrasi Sinematik, 9 Mood Shinobi &amp; Tema Konoha Terang
+      <strong>Naruto Novel Reader Pro Kurama 2.0</strong> &bull; Made by Arshaka &bull; Langsung Baca, List Episode &amp; Cinematic Landscape, 9 Mood Shinobi &amp; Tema Konoha Terang
     </footer>
   </div>
 
@@ -5879,6 +5945,20 @@
     </div>
   </div>
 
+
+  <!-- KURAMA 2.0: EPISODE ACTION POP-UP MODAL (LIST EPISODE) -->
+  <div class="studio-modal-backdrop hidden" id="epActionModalBackdrop" onclick="if(event.target===this)closeEpisodeActionModal()">
+    <div class="studio-modal-box" style="max-width:600px;">
+      <div class="card-head" style="margin-bottom:10px;">
+        <div>
+          <div class="card-title" id="epActionModalTitle" style="font-size:1rem;">&#128214; Menu Baca Bab</div>
+          <div id="epActionModalSub" style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Episode · Bab</div>
+        </div>
+        <button type="button" class="btn-mini danger" onclick="closeEpisodeActionModal()">&#10005; Tutup</button>
+      </div>
+      <div id="epActionModalBody"></div>
+    </div>
+  </div>
 
   <!-- 6-SLOT ILLUSTRATION MANAGER MODAL (KYUBI 5.0) -->
   <div class="studio-modal-backdrop hidden" id="illusModalBackdrop" onclick="if(event.target===this)closeIllusModal()">
@@ -12642,8 +12722,95 @@ ${err.message}`, 'err');
       document.getElementById('btnClearLibrary').classList.toggle('hidden', episodeList.length === 0);
     }
 
+    let activeEpActionModalId = null;
+
+    function buildFullEpisodeCardHtml(item, fromModal = false) {
+      const wc = countWords(item.content);
+      const readMin = wc ? Math.max(1, Math.round(wc / 220)) : 0;
+      const pct = Math.round((item.scrollRatio || 0) * 100);
+      const hasAi = Array.isArray(item.aiMoodMap) && item.aiMoodMap.length > 0;
+      const hasRecap = Array.isArray(item.aiRecap) && item.aiRecap.length > 0;
+      const showRecap = hasRecap && openRecapIds.has(item.id);
+      const closePrefix = fromModal ? 'closeEpisodeActionModal();' : '';
+
+      return `
+        <div class="chap-item-card" style="${fromModal ? 'margin:0;' : ''}">
+          <div class="chap-click-area" onclick="${closePrefix}openReader('${item.id}')">
+            <div class="chap-badges-row">
+              <span class="pill warn">${escapeHtml(item.episode)}</span>
+              <span class="pill info">${escapeHtml(item.bab)}</span>
+              ${hasAi ? `<span class="pill purple">&#10024; AI${Array.isArray(item.aiCanonChars) && item.aiCanonChars.length ? ' · ' + item.aiCanonChars.length + ' tokoh' : ''}</span>` : '<span class="pill">&#9889; Offline</span>'}
+              ${pct > 0 ? `<span class="pill ok">${pct}% dibaca</span>` : ''}
+            </div>
+            <div class="chap-item-title">${escapeHtml(item.title)}</div>
+            <div class="chap-item-sub">${wc.toLocaleString('id-ID')} kata &bull; Estimasi baca ${readMin} menit</div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-mini gold" onclick="${closePrefix}openReader('${item.id}', true)" title="Mulai baca dari awal (Halaman 1)">&#128214; Baca</button>
+            <button type="button" class="btn-mini info" onclick="${closePrefix}openReaderV2('${item.id}', false)" title="Mode Cinematic Landscape (Kurama)">&#127916; Baca V2</button>
+            <button type="button" class="btn-mini gold-solid" onclick="${closePrefix}openReader('${item.id}', false)" title="Lanjutkan dari posisi terakhir dibaca">&#9654; Lanjutkan${pct > 0 ? ' (' + pct + '%)' : ''}</button>
+            <button type="button" class="btn-mini gold" onclick="${closePrefix}openIllusModal('${item.id}')" title="Kelola 10 Ilustrasi Bab (Ilustrasi 1–10)">&#128444; Ilustrasi (${getChapterIllusCount(item.id)}/10)</button>
+            ${hasRecap ? `<button type="button" class="btn-mini purple" onclick="toggleEpisodeRecap('${item.id}')">&#128203; Recap</button>` : ''}
+            <button type="button" class="btn-mini emerald" onclick="scanEpisodeById('${item.id}')" title="Analisis Mood Musik &amp; Recap dengan Gemini AI">&#129302; AI</button>
+            <button type="button" class="btn-mini info" onclick="${closePrefix}editEpisodeItem('${item.id}')">Edit</button>
+            <button type="button" class="btn-mini danger" onclick="${closePrefix}deleteEpisodeItem('${item.id}')">&times;</button>
+          </div>
+          ${showRecap ? buildChapterRecapBoxHtml(item) : ''}
+        </div>
+      `;
+    }
+
+    function renderPasteLatestCard() {
+      const card = document.getElementById('pasteLatestCard');
+      const wrap = document.getElementById('pasteLatestContainer');
+      if (!card || !wrap) return;
+      if (!episodeList.length) {
+        card.classList.add('hidden');
+        wrap.innerHTML = '';
+        return;
+      }
+      // Pick the most recently added chapter (highest createdAt, fallback last item)
+      let latest = episodeList[episodeList.length - 1];
+      let bestTime = latest.createdAt || 0;
+      for (const ep of episodeList) {
+        if ((ep.createdAt || 0) >= bestTime) {
+          bestTime = ep.createdAt || 0;
+          latest = ep;
+        }
+      }
+      card.classList.remove('hidden');
+      wrap.innerHTML = buildFullEpisodeCardHtml(latest, false);
+    }
+
+    function openEpisodeActionModal(id) {
+      const item = episodeList.find(x => x.id === id);
+      if (!item) return;
+      activeEpActionModalId = id;
+      document.getElementById('epActionModalTitle').textContent = item.title || `${item.episode} - ${item.bab}`;
+      document.getElementById('epActionModalSub').textContent = `${item.episode} · ${item.bab}`;
+      document.getElementById('epActionModalBody').innerHTML = buildFullEpisodeCardHtml(item, true);
+      document.getElementById('epActionModalBackdrop').classList.remove('hidden');
+    }
+
+    function closeEpisodeActionModal() {
+      const bd = document.getElementById('epActionModalBackdrop');
+      if (bd) bd.classList.add('hidden');
+      activeEpActionModalId = null;
+    }
+
+    function refreshEpisodeActionModal() {
+      if (!activeEpActionModalId) return;
+      const item = episodeList.find(x => x.id === activeEpActionModalId);
+      if (!item) { closeEpisodeActionModal(); return; }
+      const body = document.getElementById('epActionModalBody');
+      if (body) body.innerHTML = buildFullEpisodeCardHtml(item, true);
+    }
+
     function renderLibraryList() {
       updateHeaderCounts();
+      renderPasteLatestCard();
+      refreshEpisodeActionModal();
+
       const container = document.getElementById('libraryListContainer');
       const q = (document.getElementById('librarySearchInput').value || '').trim().toLowerCase();
 
@@ -12678,7 +12845,7 @@ ${err.message}`, 'err');
         g.maxIdx = Math.max(g.maxIdx, origIdx);
       });
 
-      // Kyubi 5.0: Urutan Episode & Bab Terbaru di Paling Atas (Descending)
+      // Urutan Episode & Bab Terbaru di Paling Atas (Descending)
       groups.sort((a, b) => {
         if (a.epNum !== b.epNum && a.epNum >= 0 && b.epNum >= 0) return b.epNum - a.epNum;
         if (b.maxTime !== a.maxTime) return b.maxTime - a.maxTime;
@@ -12700,36 +12867,18 @@ ${err.message}`, 'err');
         const block = document.createElement('div');
         block.className = 'ep-group-block';
 
-        const cardsHtml = g.items.map(item => {
-          const wc = countWords(item.content);
-          const readMin = wc ? Math.max(1, Math.round(wc / 220)) : 0;
+        const rowsHtml = g.items.map(item => {
           const pct = Math.round((item.scrollRatio || 0) * 100);
-          const hasAi = Array.isArray(item.aiMoodMap) && item.aiMoodMap.length > 0;
-          const hasRecap = Array.isArray(item.aiRecap) && item.aiRecap.length > 0;
-          const showRecap = hasRecap && openRecapIds.has(item.id);
           return `
-            <div class="chap-item-card">
-              <div class="chap-click-area" onclick="openReader('${item.id}')">
-                <div class="chap-badges-row">
-                  <span class="pill warn">${escapeHtml(item.episode)}</span>
-                  <span class="pill info">${escapeHtml(item.bab)}</span>
-                  ${hasAi ? `<span class="pill purple">&#10024; AI${Array.isArray(item.aiCanonChars) && item.aiCanonChars.length ? ' · ' + item.aiCanonChars.length + ' tokoh' : ''}</span>` : '<span class="pill">&#9889; Offline</span>'}
-                  ${pct > 0 ? `<span class="pill ok">${pct}% dibaca</span>` : ''}
-                </div>
-                <div class="chap-item-title">${escapeHtml(item.title)}</div>
-                <div class="chap-item-sub">${wc.toLocaleString('id-ID')} kata &bull; Estimasi baca ${readMin} menit</div>
+            <div class="chap-simple-row" onclick="openEpisodeActionModal('${item.id}')">
+              <div class="chap-simple-left">
+                <span class="pill info">${escapeHtml(item.bab)}</span>
+                <span class="chap-simple-title">${escapeHtml(item.title)}</span>
               </div>
-              <div class="btn-group">
-                <button type="button" class="btn-mini gold" onclick="openReader('${item.id}', true)" title="Mulai baca dari awal (Halaman 1)">&#128214; Baca</button>
-                <button type="button" class="btn-mini info" onclick="openReaderV2('${item.id}', false)" title="Mode Cinematic Landscape (Kurama 1.0)">&#127916; Baca V2</button>
-                <button type="button" class="btn-mini gold-solid" onclick="openReader('${item.id}', false)" title="Lanjutkan dari posisi terakhir dibaca">&#9654; Lanjutkan${pct > 0 ? ' (' + pct + '%)' : ''}</button>
-                <button type="button" class="btn-mini gold" onclick="openIllusModal('${item.id}')" title="Kelola 10 Ilustrasi Bab (Ilustrasi 1–10)">&#128444; Ilustrasi (${getChapterIllusCount(item.id)}/10)</button>
-                ${hasRecap ? `<button type="button" class="btn-mini purple" onclick="toggleEpisodeRecap('${item.id}')">&#128203; Recap</button>` : ''}
-                <button type="button" class="btn-mini emerald" onclick="scanEpisodeById('${item.id}')" title="Analisis Mood Musik &amp; Recap dengan Gemini AI">&#129302; AI</button>
-                <button type="button" class="btn-mini info" onclick="editEpisodeItem('${item.id}')">Edit</button>
-                <button type="button" class="btn-mini danger" onclick="deleteEpisodeItem('${item.id}')">&times;</button>
+              <div class="chap-simple-right">
+                ${pct > 0 ? `<span class="pill ok">${pct}%</span>` : ''}
+                <span class="chap-simple-arrow">&#8250;</span>
               </div>
-              ${showRecap ? buildChapterRecapBoxHtml(item) : ''}
             </div>
           `;
         }).join('');
@@ -12739,12 +12888,11 @@ ${err.message}`, 'err');
             <span>&#128214; ${escapeHtml(g.episode)}</span>
             <span class="pill">${g.items.length} bab</span>
           </div>
-          <div class="chap-list-grid">${cardsHtml}</div>
+          <div class="chap-list-grid">${rowsHtml}</div>
         `;
         container.appendChild(block);
       });
     }
-
     function deleteEpisodeItem(id) {
       const item = episodeList.find(x => x.id === id);
       if (!item) return;
