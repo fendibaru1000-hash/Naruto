@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe0" />
-  <meta name="description" content="Naruto Novel Reader Pro Kurama 2.0 — Made by Arshaka. Langsung Baca di Tempel, List Episode Simpel & Cinematic Landscape, 10 Ilustrasi Sinematik per Bab, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
+  <meta name="description" content="Naruto Novel Reader Pro Kurama 2.1 — Made by Arshaka. 20 Ilustrasi Sinematik per Bab, Langsung Baca di Tempel, List Episode Simpel & Cinematic Landscape, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Naruto Novel Reader Pro Kurama 2.0 — Made by Arshaka | List Episode &amp; Cinematic Landscape</title>
+  <title>Naruto Novel Reader Pro Kurama 2.1 — Made by Arshaka | 20 Ilustrasi &amp; Cinematic Landscape</title>
   <style>
     :root {
       --bg: #0a0e17;
@@ -5139,10 +5139,10 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Naruto Reader Pro <span class="ver-tag">KURAMA 2.0</span></h1>
+          <h1>Naruto Reader Pro <span class="ver-tag">KURAMA 2.1</span></h1>
           <div class="credit-line">
             <span class="credit-badge">Made by Arshaka</span>
-            <span class="tagline-text">Langsung Baca, List Episode Simpel &amp; Cinematic Landscape (Baca V2)</span>
+            <span class="tagline-text">20 Ilustrasi Sinematik, Langsung Baca &amp; Cinematic Landscape (Baca V2)</span>
           </div>
         </div>
       </div>
@@ -5510,7 +5510,7 @@
 
 
     <footer>
-      <strong>Naruto Novel Reader Pro Kurama 2.0</strong> &bull; Made by Arshaka &bull; Langsung Baca, List Episode &amp; Cinematic Landscape, 9 Mood Shinobi &amp; Tema Konoha Terang
+      <strong>Naruto Novel Reader Pro Kurama 2.1</strong> &bull; Made by Arshaka &bull; 20 Ilustrasi Sinematik, Langsung Baca &amp; Cinematic Landscape, 9 Mood Shinobi &amp; Tema Konoha Terang
     </footer>
   </div>
 
@@ -5965,7 +5965,7 @@
     <div class="studio-modal-box" style="max-width:740px;">
       <div class="card-head" style="margin-bottom:10px;">
         <div>
-          <div class="card-title" style="font-size:1rem;">&#128444; Pengaturan 10 Ilustrasi Bab (1–10)</div>
+          <div class="card-title" style="font-size:1rem;">&#128444; Pengaturan 20 Ilustrasi Bab (1–20)</div>
           <div id="illusModalSub" style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Episode · Bab — Judul</div>
         </div>
         <button type="button" class="btn-mini danger" onclick="closeIllusModal()">&#10005; Tutup</button>
@@ -5974,13 +5974,13 @@
       <div class="modal-section" style="padding:11px 12px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <label class="bgm-file-label" style="padding:8px 13px; font-size:0.79rem;">
-            <span>&#10133; Upload Gambar / File ZIP (Ilustrasi 1–10)</span>
+            <span>&#10133; Upload Gambar / File ZIP (Ilustrasi 1–20)</span>
             <input type="file" accept="image/*,.zip,application/zip,application/x-zip-compressed" multiple onchange="if(this.files&&this.files.length){bulkUploadChapterIllus(this.files); this.value='';}" />
           </label>
           <button type="button" class="btn-mini purple" id="btnToggleSketchFilterModal" onclick="toggleIllusSketchFilter()">&#127912; Filter Sketsa H&amp;P: ON</button>
         </div>
         <div style="font-size:0.72rem; color:var(--text-muted); margin-top:7px; line-height:1.45;">
-          Upload 10 gambar sekaligus atau file <strong>.ZIP</strong>! Nama file mengandung angka <code>1–10</code> otomatis masuk ke slot <strong>Ilustrasi 1–10</strong>. Caption dibaca otomatis dari teks bab (<code>[Ilustrasi 1: ...]</code> s/d <code>[Ilustrasi 10: ...]</code>) atau bisa diedit manual di tiap slot.
+          Upload hingga 20 gambar sekaligus atau file <strong>.ZIP</strong>! Nama file mengandung angka <code>1–20</code> otomatis masuk ke slot <strong>Ilustrasi 1–20</strong>. Caption dibaca otomatis dari teks bab (<code>[Ilustrasi 1: ...]</code> s/d <code>[Ilustrasi 20: ...]</code>) atau bisa diedit manual di tiap slot.
         </div>
       </div>
 
@@ -8576,16 +8576,26 @@ ${err.message}`, 'err');
     // KYUBI 5.0: 6-SLOT CINEMATIC ILLUSTRATION ENGINE (INDEXEDDB)
     // =========================================================
     const ILLUS_SLOTS = [
-      { id: '1',  roman: 'I',    icon: '🖼️', label: 'Ilustrasi 1',  isSpecial: false },
-      { id: '2',  roman: 'II',   icon: '🖼️', label: 'Ilustrasi 2',  isSpecial: false },
-      { id: '3',  roman: 'III',  icon: '🖼️', label: 'Ilustrasi 3',  isSpecial: false },
-      { id: '4',  roman: 'IV',   icon: '🖼️', label: 'Ilustrasi 4',  isSpecial: false },
-      { id: '5',  roman: 'V',    icon: '🖼️', label: 'Ilustrasi 5',  isSpecial: false },
-      { id: '6',  roman: 'VI',   icon: '🖼️', label: 'Ilustrasi 6',  isSpecial: false },
-      { id: '7',  roman: 'VII',  icon: '🖼️', label: 'Ilustrasi 7',  isSpecial: false },
-      { id: '8',  roman: 'VIII', icon: '🖼️', label: 'Ilustrasi 8',  isSpecial: false },
-      { id: '9',  roman: 'IX',   icon: '🖼️', label: 'Ilustrasi 9',  isSpecial: false },
-      { id: '10', roman: 'X',    icon: '🖼️', label: 'Ilustrasi 10', isSpecial: false }
+      { id: '1',  roman: 'I',     icon: '🖼️', label: 'Ilustrasi 1',  isSpecial: false },
+      { id: '2',  roman: 'II',    icon: '🖼️', label: 'Ilustrasi 2',  isSpecial: false },
+      { id: '3',  roman: 'III',   icon: '🖼️', label: 'Ilustrasi 3',  isSpecial: false },
+      { id: '4',  roman: 'IV',    icon: '🖼️', label: 'Ilustrasi 4',  isSpecial: false },
+      { id: '5',  roman: 'V',     icon: '🖼️', label: 'Ilustrasi 5',  isSpecial: false },
+      { id: '6',  roman: 'VI',    icon: '🖼️', label: 'Ilustrasi 6',  isSpecial: false },
+      { id: '7',  roman: 'VII',   icon: '🖼️', label: 'Ilustrasi 7',  isSpecial: false },
+      { id: '8',  roman: 'VIII',  icon: '🖼️', label: 'Ilustrasi 8',  isSpecial: false },
+      { id: '9',  roman: 'IX',    icon: '🖼️', label: 'Ilustrasi 9',  isSpecial: false },
+      { id: '10', roman: 'X',     icon: '🖼️', label: 'Ilustrasi 10', isSpecial: false },
+      { id: '11', roman: 'XI',    icon: '🖼️', label: 'Ilustrasi 11', isSpecial: false },
+      { id: '12', roman: 'XII',   icon: '🖼️', label: 'Ilustrasi 12', isSpecial: false },
+      { id: '13', roman: 'XIII',  icon: '🖼️', label: 'Ilustrasi 13', isSpecial: false },
+      { id: '14', roman: 'XIV',   icon: '🖼️', label: 'Ilustrasi 14', isSpecial: false },
+      { id: '15', roman: 'XV',    icon: '🖼️', label: 'Ilustrasi 15', isSpecial: false },
+      { id: '16', roman: 'XVI',   icon: '🖼️', label: 'Ilustrasi 16', isSpecial: false },
+      { id: '17', roman: 'XVII',  icon: '🖼️', label: 'Ilustrasi 17', isSpecial: false },
+      { id: '18', roman: 'XVIII', icon: '🖼️', label: 'Ilustrasi 18', isSpecial: false },
+      { id: '19', roman: 'XIX',   icon: '🖼️', label: 'Ilustrasi 19', isSpecial: false },
+      { id: '20', roman: 'XX',    icon: '🖼️', label: 'Ilustrasi 20', isSpecial: false }
     ];
 
     const chapterIllusMap = {}; // epId -> { opening?: { name, sizeKB, caption, url }, '1'?: ..., ending?: ... }
@@ -8841,11 +8851,11 @@ ${err.message}`, 'err');
       const unassigned = [];
       for (const f of files) {
         const low = f.name.toLowerCase();
-        const mNum = low.match(/(?:^|[^0-9])0?(10|[1-9])(?:[^0-9]|$)/);
+        const mNum = low.match(/(?:^|[^0-9])0?(20|1[0-9]|[1-9])(?:[^0-9]|$)/);
         if (mNum && !assigned[mNum[1]]) assigned[mNum[1]] = f;
         else unassigned.push(f);
       }
-      const order = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+      const order = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'];
       for (const f of unassigned) {
         const freeSlot = order.find(s => !assigned[s] && !getChapterIllusObj(epId, s)) || order.find(s => !assigned[s]);
         if (freeSlot) assigned[freeSlot] = f;
@@ -8986,7 +8996,7 @@ ${err.message}`, 'err');
       const txt = ta.value || '';
       const existing = scanTextIllusTriggers(txt);
       let nextSlot = '1';
-      for (const s of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']) {
+      for (const s of ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20']) {
         if (!existing[s]) { nextSlot = s; break; }
       }
       const tag = `\n[Ilustrasi ${nextSlot}: keterangan singkat adegan]\n`;
@@ -9001,7 +9011,7 @@ ${err.message}`, 'err');
     }
 
     // Trigger Parser for Ilustrasi 1-10 only (supports long cinematic captions up to 600 chars!)
-    const ILLUS_NUM_RX = /^(?:[\[\【]\s*)?ilustrasi\s*(10|[1-9])(?:\s*[:\-—–]\s*([^\]\】]{1,600}))?(?:\s*[\]\】])?$/i;
+    const ILLUS_NUM_RX = /^(?:[\[\【]\s*)?ilustrasi\s*(20|1[0-9]|[1-9])(?:\s*[:\-—–]\s*([^\]\】]{1,600}))?(?:\s*[\]\】])?$/i;
 
     function parseIllusParagraph(rawPara) {
       const s = cleanParaText(rawPara);
@@ -12643,9 +12653,12 @@ ${err.message}`, 'err');
         }
         cancelEditMode();
         saveStorage();
-        updateHeaderCounts();
+        renderLibraryList();
         showToast(`"${episode} · ${bab}" diperbarui!`);
-        switchMenu('library');
+        const lc = document.getElementById('pasteLatestCard');
+        if (lc && !lc.classList.contains('hidden')) {
+          setTimeout(() => lc.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
+        }
         return;
       }
 
@@ -12664,8 +12677,12 @@ ${err.message}`, 'err');
       updateDraftWords();
       suggestNextEpisodeBab();
 
-      showToast(`Ditambahkan: ${episode} · ${bab} (${title})`);
-      switchMenu('library');
+      renderLibraryList();
+      showToast(`Ditambahkan: ${episode} · ${bab} (${title}) — Siap langsung baca di bawah!`);
+      const latestCard = document.getElementById('pasteLatestCard');
+      if (latestCard && !latestCard.classList.contains('hidden')) {
+        setTimeout(() => latestCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
+      }
 
       // Background 1x Gemini Director Scan if API key is configured & enabled
       if (prefs.autoScanAiOnSave && (aiConfig.apiKey || '').trim()) {
@@ -12749,7 +12766,7 @@ ${err.message}`, 'err');
             <button type="button" class="btn-mini gold" onclick="${closePrefix}openReader('${item.id}', true)" title="Mulai baca dari awal (Halaman 1)">&#128214; Baca</button>
             <button type="button" class="btn-mini info" onclick="${closePrefix}openReaderV2('${item.id}', false)" title="Mode Cinematic Landscape (Kurama)">&#127916; Baca V2</button>
             <button type="button" class="btn-mini gold-solid" onclick="${closePrefix}openReader('${item.id}', false)" title="Lanjutkan dari posisi terakhir dibaca">&#9654; Lanjutkan${pct > 0 ? ' (' + pct + '%)' : ''}</button>
-            <button type="button" class="btn-mini gold" onclick="${closePrefix}openIllusModal('${item.id}')" title="Kelola 10 Ilustrasi Bab (Ilustrasi 1–10)">&#128444; Ilustrasi (${getChapterIllusCount(item.id)}/10)</button>
+            <button type="button" class="btn-mini gold" onclick="${closePrefix}openIllusModal('${item.id}')" title="Kelola 20 Ilustrasi Bab (Ilustrasi 1–20)">&#128444; Ilustrasi (${getChapterIllusCount(item.id)}/20)</button>
             ${hasRecap ? `<button type="button" class="btn-mini purple" onclick="toggleEpisodeRecap('${item.id}')">&#128203; Recap</button>` : ''}
             <button type="button" class="btn-mini emerald" onclick="scanEpisodeById('${item.id}')" title="Analisis Mood Musik &amp; Recap dengan Gemini AI">&#129302; AI</button>
             <button type="button" class="btn-mini info" onclick="${closePrefix}editEpisodeItem('${item.id}')">Edit</button>
