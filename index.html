@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Naruto Novel Reader Pro Kurama 2.2 — Made by Arshaka | Auto-Retry AI &amp; 20 Ilustrasi</title>
+  <title>Naruto Novel Reader Pro Kurama 2.2.1 — Made by Arshaka | Auto-Retry AI &amp; 20 Ilustrasi</title>
   <style>
     :root {
       --bg: #0a0e17;
@@ -5139,7 +5139,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Naruto Reader Pro <span class="ver-tag">KURAMA 2.2</span></h1>
+          <h1>Naruto Reader Pro <span class="ver-tag">KURAMA 2.2.1</span></h1>
           <div class="credit-line">
             <span class="credit-badge">Made by Arshaka</span>
             <span class="tagline-text">20 Ilustrasi Sinematik, Langsung Baca &amp; Cinematic Landscape (Baca V2)</span>
@@ -5510,7 +5510,7 @@
 
 
     <footer>
-      <strong>Naruto Novel Reader Pro Kurama 2.2</strong> &bull; Made by Arshaka &bull; Auto-Retry Sabar AI Flash-Lite, 20 Ilustrasi Sinematik &amp; Cinematic Landscape, 9 Mood Shinobi &amp; Tema Konoha Terang
+      <strong>Naruto Novel Reader Pro Kurama 2.2.1</strong> &bull; Made by Arshaka &bull; Auto-Retry Sabar AI Flash-Lite, 20 Ilustrasi Sinematik &amp; Cinematic Landscape, 9 Mood Shinobi &amp; Tema Konoha Terang
     </footer>
   </div>
 
@@ -7673,8 +7673,8 @@
       const timeoutMs = opts.timeoutMs || 55000;
       const onStatus = typeof opts.onStatus === 'function' ? opts.onStatus : null;
 
-      // Disable heavy thinking tokens on 2.5-flash & flash-lite so JSON replies return fast without wasting quota!
-      let allowThinkingZero = /gemini-2\.5-flash|flash-lite/i.test(model);
+      // Only send thinkingConfig on gemini-2.5-flash* (gemini-flash-lite-latest rejects thinkingConfig with 400 Invalid Argument)
+      let allowThinkingZero = /^gemini-2\.5-flash/i.test(model);
 
       const hdSchedule = [5, 8, 12, 16, 20, 25, 30];
       const rlSchedule = [6, 12, 18, 24, 30, 35];
@@ -7717,8 +7717,8 @@
           lastErr = err;
           if (aiScanCancelled) throw err;
 
-          // If model doesn't support thinkingConfig (400), immediately retry without it!
-          if (allowThinkingZero && err.httpStatus === 400 && /thinking/i.test(err.message)) {
+          // If model doesn't support thinkingConfig (any 400 while thinkingConfig is set), immediately retry without it!
+          if (allowThinkingZero && err.httpStatus === 400) {
             allowThinkingZero = false;
             if (onStatus) onStatus('Menyesuaikan konfigurasi model Gemini...', false);
             continue;

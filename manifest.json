@@ -1,7 +1,7 @@
 {
-  "name": "Naruto Novel Reader Pro Kurama 2.2 — Made by Arshaka",
+  "name": "Naruto Novel Reader Pro Kurama 2.2.1 — Made by Arshaka",
   "short_name": "Naruto Reader",
-  "description": "Naruto Novel Reader Pro Kurama 2.2: Auto-Retry Sabar AI Flash-Lite (Anti High Demand 503), 20 Ilustrasi Sinematik (1–20) + Upload ZIP, Langsung Baca di Menu Tempel & Cinematic Landscape.",
+  "description": "Naruto Novel Reader Pro Kurama 2.2.1: Fix Flash-Lite Latest + Auto-Retry Sabar AI (Anti High Demand 503), 20 Ilustrasi Sinematik & Cinematic Landscape.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
