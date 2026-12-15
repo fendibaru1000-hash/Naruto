@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe0" />
-  <meta name="description" content="Naruto Novel Reader Pro Kurama 2.1 — Made by Arshaka. 20 Ilustrasi Sinematik per Bab, Langsung Baca di Tempel, List Episode Simpel & Cinematic Landscape, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
+  <meta name="description" content="Naruto Novel Reader Pro Kurama 2.2 — Made by Arshaka. Auto-Retry Sabar AI Flash-Lite (Anti High Demand), 20 Ilustrasi Sinematik per Bab, Langsung Baca di Tempel & Cinematic Landscape, Tema Konoha Terang &amp; Uchiha, Jutsu 5 Elemen + Kanji, Buku Bingo &amp; Musik Shinobi." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Naruto Novel Reader Pro Kurama 2.1 — Made by Arshaka | 20 Ilustrasi &amp; Cinematic Landscape</title>
+  <title>Naruto Novel Reader Pro Kurama 2.2 — Made by Arshaka | Auto-Retry AI &amp; 20 Ilustrasi</title>
   <style>
     :root {
       --bg: #0a0e17;
@@ -5139,7 +5139,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Naruto Reader Pro <span class="ver-tag">KURAMA 2.1</span></h1>
+          <h1>Naruto Reader Pro <span class="ver-tag">KURAMA 2.2</span></h1>
           <div class="credit-line">
             <span class="credit-badge">Made by Arshaka</span>
             <span class="tagline-text">20 Ilustrasi Sinematik, Langsung Baca &amp; Cinematic Landscape (Baca V2)</span>
@@ -5421,13 +5421,13 @@
       <div class="card">
         <div class="card-head">
           <div class="card-title">
-            <span>&#9889; Sutradara AI Gemini (Mode Super Hemat — 1x Call/Bab)</span>
+            <span>&#9889; Sutradara AI Gemini (Super Hemat + Auto-Retry Sabar 503)</span>
           </div>
           <span class="pill" id="apiStatusPill">Mode Offline</span>
         </div>
 
         <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:10px; line-height:1.45;">
-          Tempel API Key dari <strong>Google AI Studio</strong> (<code>AQ.</code> / <code>AIza</code>). Kini pakai <strong>Mode Super Hemat (1x panggilan API per bab, irit ~90% token)</strong> — disarankan pilih <strong>gemini-2.5-flash-lite</strong> agar kuota gratis jauh lebih awet. Hasil langsung tersimpan permanen untuk baca offline!
+          Tempel API Key dari <strong>Google AI Studio</strong> (<code>AQ.</code> / <code>AIza</code>). Dilengkapi <strong>Mode Super Hemat (1x call/bab)</strong> &amp; <strong>Auto-Retry Sabar hingga 6x (hitung mundur otomatis)</strong> saat <code>flash-lite</code> kena antrean <em>High Demand (503)</em>. Hasil langsung tersimpan permanen untuk baca offline!
         </div>
 
         <div style="display:grid; grid-template-columns:1fr; gap:9px; margin-bottom:10px;">
@@ -5510,7 +5510,7 @@
 
 
     <footer>
-      <strong>Naruto Novel Reader Pro Kurama 2.1</strong> &bull; Made by Arshaka &bull; 20 Ilustrasi Sinematik, Langsung Baca &amp; Cinematic Landscape, 9 Mood Shinobi &amp; Tema Konoha Terang
+      <strong>Naruto Novel Reader Pro Kurama 2.2</strong> &bull; Made by Arshaka &bull; Auto-Retry Sabar AI Flash-Lite, 20 Ilustrasi Sinematik &amp; Cinematic Landscape, 9 Mood Shinobi &amp; Tema Konoha Terang
     </footer>
   </div>
 
@@ -6772,7 +6772,16 @@
           '',
           listText
         ].join('\n');
-        const res = await callGeminiJSON(prompt, null, { temperature: 0.15, maxOutputTokens: 4096, retries: 1, timeoutMs: 40000 });
+        const res = await callGeminiJSON(prompt, null, {
+          temperature: 0.15,
+          maxOutputTokens: 4096,
+          retries: 2,
+          highDemandRetries: 5,
+          timeoutMs: 55000,
+          onStatus: (msg, isWaiting) => {
+            if (btn) btn.textContent = isWaiting ? msg.replace(/^.*?dalam /, '⏳ Penuh, ulang ').replace(/\(Percobaan.*$/, '') : '⏳ Menyusun Profil OST...';
+          }
+        });
         const map = (res && res.p && typeof res.p === 'object') ? res.p : ((res && res.g && typeof res.g === 'object') ? res.g : {});
         let updated = 0;
         for (let i = 0; i < ostVault.length; i++) {
@@ -7532,9 +7541,14 @@
     let aiScanElapsedTimer = null;
     let aiScanCancelled = false;
     let isAiScanning = false;
+    let activeRetryWakeFn = null;
 
     function cancelActiveAiScan() {
       aiScanCancelled = true;
+      if (activeRetryWakeFn) {
+        try { activeRetryWakeFn(); } catch (e) {}
+        activeRetryWakeFn = null;
+      }
       if (activeAiScanCtrl) {
         try { activeAiScanCtrl.abort(); } catch (e) {}
         activeAiScanCtrl = null;
@@ -7543,6 +7557,42 @@
       isAiScanning = false;
       updateAiScanProgress(false);
       showToast('Scan AI dibatalkan');
+    }
+
+    function isHighDemandError(err) {
+      if (!err) return false;
+      const st = err.httpStatus || 0;
+      const msg = String(err.message || '');
+      if (st === 503 || st === 500 || st === 502 || st === 504) return true;
+      return /high demand|currently experiencing|overloaded|unavailable|try again later|temporarily|busy|deadline exceeded/i.test(msg);
+    }
+
+    function isTransientRateLimitError(err) {
+      if (!err) return false;
+      const msg = String(err.message || '');
+      // Do NOT patiently retry permanent "limit: 0" free-tier blocks on unsupported models
+      if (/limit:\s*0|free_tier.*0|not found|not supported/i.test(msg)) return false;
+      return err.httpStatus === 429 || /rate limit|too many requests|resource exhausted|quota exceeded/i.test(msg);
+    }
+
+    async function waitWithLiveCountdown(totalSec, onTick) {
+      const secs = Math.max(1, Math.round(totalSec));
+      for (let rem = secs; rem >= 1; rem--) {
+        if (aiScanCancelled) throw new Error('Dibatalkan pengguna');
+        if (typeof onTick === 'function') onTick(rem);
+        await new Promise(resolve => {
+          const t = setTimeout(() => {
+            if (activeRetryWakeFn === wake) activeRetryWakeFn = null;
+            resolve();
+          }, 1000);
+          const wake = () => {
+            clearTimeout(t);
+            resolve();
+          };
+          activeRetryWakeFn = wake;
+        });
+      }
+      if (aiScanCancelled) throw new Error('Dibatalkan pengguna');
     }
 
     async function geminiRequest(path, method = 'POST', bodyObj = null, timeoutMs = 45000) {
@@ -7618,16 +7668,25 @@
       const model = normalizeModelId(overrideModel || aiConfig.model);
       const temp = typeof opts.temperature === 'number' ? opts.temperature : 0.15;
       const maxTokens = opts.maxOutputTokens || 8192;
-      const retries = typeof opts.retries === 'number' ? opts.retries : 2;
-      const timeoutMs = opts.timeoutMs || 45000;
+      const baseRetries = typeof opts.retries === 'number' ? opts.retries : 2;
+      const highDemandRetries = typeof opts.highDemandRetries === 'number' ? opts.highDemandRetries : 6;
+      const timeoutMs = opts.timeoutMs || 55000;
       const onStatus = typeof opts.onStatus === 'function' ? opts.onStatus : null;
 
-      // Disable heavy thinking tokens on 2.5-flash / 2.5-flash-lite so JSON replies return in 2-5s without truncating!
-      let allowThinkingZero = /^gemini-2\.5-flash/i.test(model);
+      // Disable heavy thinking tokens on 2.5-flash & flash-lite so JSON replies return fast without wasting quota!
+      let allowThinkingZero = /gemini-2\.5-flash|flash-lite/i.test(model);
+
+      const hdSchedule = [5, 8, 12, 16, 20, 25, 30];
+      const rlSchedule = [6, 12, 18, 24, 30, 35];
+      let hdCount = 0;
+      let otherCount = 0;
+      let totalTries = 0;
+      const maxTotalTries = Math.max(baseRetries, highDemandRetries) + 3;
 
       let lastErr = null;
-      for (let attempt = 0; attempt <= retries; attempt++) {
+      while (totalTries < maxTotalTries) {
         if (aiScanCancelled) throw new Error('Dibatalkan pengguna');
+        totalTries++;
         try {
           const genCfg = {
             temperature: temp,
@@ -7661,20 +7720,52 @@
           // If model doesn't support thinkingConfig (400), immediately retry without it!
           if (allowThinkingZero && err.httpStatus === 400 && /thinking/i.test(err.message)) {
             allowThinkingZero = false;
-            if (onStatus) onStatus('Menyesuaikan konfigurasi model Gemini...');
+            if (onStatus) onStatus('Menyesuaikan konfigurasi model Gemini...', false);
             continue;
           }
 
-          const retryable = !err.httpStatus || err.httpStatus === 429 || err.httpStatus >= 500 || err.isTimeout || /JSON|Unexpected end/i.test(err.message);
-          if (attempt < retries && retryable) {
-            const waitSec = err.httpStatus === 429 ? (4 * (attempt + 1)) : (2 * (attempt + 1));
+          const highDemand = isHighDemandError(err);
+          const rateLimit = !highDemand && isTransientRateLimitError(err);
+          const otherRetryable = !highDemand && !rateLimit && (!err.httpStatus || err.isTimeout || /JSON|Unexpected end|Respon AI kosong/i.test(err.message || ''));
+
+          if ((highDemand || rateLimit) && hdCount < highDemandRetries) {
+            const idx = hdCount;
+            hdCount++;
+            const baseWait = highDemand
+              ? hdSchedule[Math.min(idx, hdSchedule.length - 1)]
+              : rlSchedule[Math.min(idx, rlSchedule.length - 1)];
+            const waitSec = baseWait + Math.floor(Math.random() * 2);
+            const reasonTxt = highDemand
+              ? 'Server Flash-Lite penuh (High Demand 503)'
+              : 'Antrean kuota sementara (429)';
+
+            await waitWithLiveCountdown(waitSec, rem => {
+              if (onStatus) {
+                onStatus(`⏳ ${reasonTxt} — otomatis ulang dalam ${rem} dtk (Percobaan ${hdCount}/${highDemandRetries})...`, true);
+              }
+            });
+
             if (onStatus) {
-              const reasonTxt = err.httpStatus === 429 ? 'Limit kuota sementara (429)' : (err.isTimeout ? 'Waktu habis (timeout)' : 'Respon terpotong');
-              onStatus(`⚠️ ${reasonTxt} — coba ulang otomatis dalam ${waitSec} detik (${attempt + 1}/${retries})...`);
+              onStatus(`🔄 Mengirim ulang ke ${model} (Percobaan ${hdCount}/${highDemandRetries})...`, false);
             }
-            await new Promise(r => setTimeout(r, waitSec * 1000));
             continue;
           }
+
+          if (otherRetryable && otherCount < baseRetries) {
+            otherCount++;
+            const waitSec = 3 * otherCount;
+            const reasonTxt = err.isTimeout ? 'Waktu habis (timeout)' : 'Respon terpotong / jaringan lambat';
+            await waitWithLiveCountdown(waitSec, rem => {
+              if (onStatus) {
+                onStatus(`⚠️ ${reasonTxt} — coba ulang dalam ${rem} dtk (${otherCount}/${baseRetries})...`, true);
+              }
+            });
+            if (onStatus) {
+              onStatus(`🔄 Mencoba ulang ke ${model} (${otherCount}/${baseRetries})...`, false);
+            }
+            continue;
+          }
+
           throw err;
         }
       }
@@ -7762,16 +7853,20 @@
     let aiScanBaseSub = '';
     let aiScanStepStartedAt = 0;
 
-    function updateAiScanProgress(show, pct = 0, title = '', sub = '', resetTimer = false) {
+    let aiScanTimerPaused = false;
+
+    function updateAiScanProgress(show, pct = 0, title = '', sub = '', resetTimer = false, pauseTimer = false) {
       const box = document.getElementById('aiScanBanner');
       if (!box) return;
       if (!show) {
         if (aiScanElapsedTimer) { clearInterval(aiScanElapsedTimer); aiScanElapsedTimer = null; }
+        aiScanTimerPaused = false;
         box.classList.add('hidden');
         return;
       }
       box.classList.remove('hidden');
       const clamped = Math.max(4, Math.min(100, Math.round(pct)));
+      aiScanTimerPaused = Boolean(pauseTimer);
       if (title) document.getElementById('aiScanTitle').textContent = title;
       if (sub) {
         aiScanBaseSub = sub;
@@ -7780,10 +7875,16 @@
       document.getElementById('aiScanPct').textContent = `${clamped}%`;
       document.getElementById('aiScanBarFill').style.width = `${clamped}%`;
 
-      if (resetTimer) {
+      if (pauseTimer && aiScanElapsedTimer) {
+        clearInterval(aiScanElapsedTimer);
+        aiScanElapsedTimer = null;
+      }
+
+      if (resetTimer && !pauseTimer) {
         aiScanStepStartedAt = Date.now();
         if (aiScanElapsedTimer) clearInterval(aiScanElapsedTimer);
         aiScanElapsedTimer = setInterval(() => {
+          if (aiScanTimerPaused) return;
           const sec = Math.floor((Date.now() - aiScanStepStartedAt) / 1000);
           const subEl = document.getElementById('aiScanSub');
           if (subEl && sec >= 2 && clamped < 100) {
@@ -7878,7 +7979,8 @@
           .map(r => r.displayName)
           .slice(0, 20);
 
-        const digest = buildUltraHematDigest(paras, 22000);
+        const chapWords = countWords(item.content);
+        const digest = buildUltraHematDigest(paras, chapWords > 8500 ? 18500 : 22000);
         const estInTok = Math.round((digest.text.length + 1100) / 4);
 
         updateAiScanProgress(
@@ -7933,9 +8035,17 @@
         const res = await callGeminiJSON(prompt, null, {
           temperature: 0.15,
           maxOutputTokens: 6144,
-          retries: 2,
-          timeoutMs: 50000,
-          onStatus: msg => updateAiScanProgress(true, 45, '⚡ Mode Super Hemat (1/1 Panggilan AI)', msg, false)
+          retries: 3,
+          highDemandRetries: 6,
+          timeoutMs: 65000,
+          onStatus: (msg, isWaiting) => updateAiScanProgress(
+            true,
+            isWaiting ? 38 : 52,
+            isWaiting ? '⏳ Auto-Retry Sabar (Anti High Demand)' : '⚡ Mode Super Hemat (1/1 Panggilan AI)',
+            msg,
+            !isWaiting,
+            Boolean(isWaiting)
+          )
         });
 
         updateAiScanProgress(true, 88, '✨ Menyimpan Peta Karakter & Musik...', 'Menyelaraskan warna karakter & transisi musik offline...', false);
@@ -8061,7 +8171,18 @@
       btn.textContent = '⏳ Memikirkan...';
       try {
         const snippet = txt.length > 3500 ? txt.slice(0, 2200) + '\n...\n' + txt.slice(-1200) : txt;
-        const res = await callGeminiJSON(`Buatkan 1 judul bab novel bahasa Indonesia yang menarik (2-6 kata, tanpa tanda kutip) untuk potongan cerita berikut. Balas JSON: {"title": "..."}\n\n${snippet}`);
+        const res = await callGeminiJSON(
+          `Buatkan 1 judul bab novel bahasa Indonesia yang menarik (2-6 kata, tanpa tanda kutip) untuk potongan cerita berikut. Balas JSON: {"title": "..."}\n\n${snippet}`,
+          null,
+          {
+            retries: 2,
+            highDemandRetries: 4,
+            timeoutMs: 45000,
+            onStatus: (msg, isWaiting) => {
+              if (btn) btn.textContent = isWaiting ? '⏳ Padat, mengulang...' : '⏳ Memikirkan...';
+            }
+          }
+        );
         if (res && res.title) {
           document.getElementById('inputJudul').value = String(res.title).trim();
           showToast(`Auto-Judul AI: "${res.title}"`);
@@ -8175,7 +8296,12 @@ ${err.message}`, 'err');
       setApiLog(`Menguji koneksi ke model "${aiConfig.model}"...`);
 
       try {
-        const res = await callGeminiJSON('Balas persis JSON ini: {"status": "ok"}', aiConfig.model);
+        const res = await callGeminiJSON('Balas persis JSON ini: {"status": "ok"}', aiConfig.model, {
+          retries: 0,
+          highDemandRetries: 1,
+          timeoutMs: 25000,
+          onStatus: msg => setApiLog(`Model "${aiConfig.model}":\n${msg}`)
+        });
         setApiLog(`✅ KONEKSI BERHASIL!\nModel aktif: ${aiConfig.model}\nRespon AI: ${JSON.stringify(res)}\n\nSutradara Musik AI siap dipakai!`, 'ok');
         showToast('✅ Koneksi Gemini API BERHASIL!');
       } catch (firstErr) {
@@ -8188,7 +8314,7 @@ ${err.message}`, 'err');
         let lastErrMsg = firstErr.message;
         for (const cand of candidates) {
           try {
-            await callGeminiJSON('Balas persis JSON ini: {"status": "ok"}', cand);
+            await callGeminiJSON('Balas persis JSON ini: {"status": "ok"}', cand, { retries: 0, highDemandRetries: 0, timeoutMs: 18000 });
             recoveredModel = cand;
             break;
           } catch (e2) {
@@ -8454,7 +8580,21 @@ ${err.message}`, 'err');
           snippet
         ].join('\n');
 
-        const res = await callGeminiJSON(prompt, null, { temperature: 0.25, maxOutputTokens: 4096, retries: 1, timeoutMs: 45000 });
+        const res = await callGeminiJSON(prompt, null, {
+          temperature: 0.25,
+          maxOutputTokens: 4096,
+          retries: 2,
+          highDemandRetries: 6,
+          timeoutMs: 60000,
+          onStatus: (msg, isWaiting) => updateAiScanProgress(
+            true,
+            isWaiting ? 40 : 58,
+            isWaiting ? '⏳ Auto-Retry Sabar (Recap AI)' : '✨ Memperpanjang Recap AI...',
+            msg,
+            !isWaiting,
+            Boolean(isWaiting)
+          )
+        });
         if (Array.isArray(res.r) && res.r.length) {
           item.aiRecap = res.r.slice(0, 12).map(String);
         }
@@ -10048,7 +10188,21 @@ ${err.message}`, 'err');
           digest
         ].filter(Boolean).join('\n');
 
-        const res = await callGeminiJSON(prompt, null, { temperature: 0.2, maxOutputTokens: 6144, retries: 1, timeoutMs: 55000 });
+        const res = await callGeminiJSON(prompt, null, {
+          temperature: 0.2,
+          maxOutputTokens: 6144,
+          retries: 2,
+          highDemandRetries: 5,
+          timeoutMs: 65000,
+          onStatus: (msg, isWaiting) => updateAiScanProgress(
+            true,
+            isWaiting ? 40 : 58,
+            isWaiting ? '⏳ Auto-Retry Sabar (Buku Bingo AI)' : '📖 Merapikan & Mengisi Buku Bingo AI...',
+            msg,
+            !isWaiting,
+            Boolean(isWaiting)
+          )
+        });
         const keepList = Array.isArray(res.keep) ? res.keep.map(x => String(x || '').trim()).filter(Boolean) : [];
         const profMap = (res && res.profiles && typeof res.profiles === 'object') ? res.profiles : {};
 
@@ -10122,7 +10276,16 @@ ${err.message}`, 'err');
           '',
           digest
         ].join('\n');
-        const p = await callGeminiJSON(prompt, null, { temperature: 0.2, maxOutputTokens: 2048, retries: 1, timeoutMs: 40000 });
+        const p = await callGeminiJSON(prompt, null, {
+          temperature: 0.2,
+          maxOutputTokens: 2048,
+          retries: 2,
+          highDemandRetries: 5,
+          timeoutMs: 50000,
+          onStatus: (msg, isWaiting) => {
+            if (btn) btn.textContent = isWaiting ? '⏳ Padat...' : '⏳...';
+          }
+        });
         if (p && typeof p === 'object') {
           bingoProfiles[activeBingoCharKey] = {
             affiliation: String(p.affiliation || '').trim(),
